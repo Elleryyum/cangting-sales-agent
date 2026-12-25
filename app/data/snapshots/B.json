@@ -1,0 +1,817 @@
+{
+  "scenario_id": "B",
+  "mode": "agent_harness",
+  "model_used": "deepseek/deepseek-chat",
+  "total_latency_ms": 27132,
+  "prompt_tokens": 10862,
+  "completion_tokens": 1656,
+  "indexed_lines": [
+    {
+      "line_id": "CRM-01",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 1,
+      "raw_text": "沧汀销售系统 / 渠道跟进　CT-26110"
+    },
+    {
+      "line_id": "CRM-02",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 2,
+      "raw_text": "最后保存　2026-12-14 10:19　经办 林可"
+    },
+    {
+      "line_id": "CRM-03",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 3,
+      "raw_text": "项目　北洄河跨河桥梁水下巡查"
+    },
+    {
+      "line_id": "CRM-04",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 4,
+      "raw_text": "代理单位　沅砺工程服务有限公司　贺旭（工程部）"
+    },
+    {
+      "line_id": "CRM-05",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 5,
+      "raw_text": "业主单位　澄浦市桥梁养护中心　袁工（桥管科）"
+    },
+    {
+      "line_id": "CRM-06",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 6,
+      "raw_text": "阶段　已约现场交流"
+    },
+    {
+      "line_id": "CRM-07",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 7,
+      "raw_text": "预估金额　6.8 万元"
+    },
+    {
+      "line_id": "CRM-08",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 8,
+      "raw_text": "跟进记录"
+    },
+    {
+      "line_id": "CRM-09",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 9,
+      "raw_text": "贺工来电，望桐、南渡两座桥想一起看，问跑一趟多少钱。电话里说了个大概，差旅还没算。去年拍的有些照片对不上位置，中心那边一直在问。"
+    },
+    {
+      "line_id": "CRM-10",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 10,
+      "raw_text": "12/14　约了周五上午，贺工带我去找袁工。S2 的彩页之前寄过了，贺工说机器价格也给他一份，以后不一定每次都找人来拍。"
+    },
+    {
+      "line_id": "TR-01",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 1,
+      "raw_text": "文件名 1218上午_桥底下_新.m4a 转写时间 2026-12-18 11:32 录音开始 09:46"
+    },
+    {
+      "line_id": "TR-02",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 2,
+      "raw_text": "片段 1"
+    },
+    {
+      "line_id": "TR-03",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 3,
+      "raw_text": "[00:00] 1号：喂喂，听着吗，我给你发定位了。你开过去了，你那个是南头，哎对一直过来，白车边上。"
+    },
+    {
+      "line_id": "TR-04",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 4,
+      "raw_text": "[00:13] 2号：......那根红的不是，红的那个是他们画的水尺。你别看颜色。要照片我手机里有，他们抬进去了吗？"
+    },
+    {
+      "line_id": "TR-05",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 5,
+      "raw_text": "[00:22] 1号：先放着吧。袁工！这个小林，沧停过来的，上回我给你讲那个水下的。她带的这个是那个样、不是样机，是里面那个头还是......"
+    },
+    {
+      "line_id": "TR-06",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 6,
+      "raw_text": "[00:34] 3号：我今天就拿了两段别人同意给看的片，箱子是贺工他们的。我是林可。哎呀真是不好意思风太大了。就这座桥啊？"
+    },
+    {
+      "line_id": "TR-07",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 7,
+      "raw_text": "[00:46] 2号：现在脚底下这个？这个没有问题，前面绕过去，王桐桥，我们现在就卡它，另外一个，你说的另外一个南渡我现在都没列进去，那个跟那个，跟处里没谈呢。"
+    },
+    {
+      "line_id": "TR-08",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 8,
+      "raw_text": "[01:04] 1号：我说你今年这不是正好那个钱嘛，来都来了两边划得来，要不就干脆一趟？"
+    },
+    {
+      "line_id": "TR-09",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 9,
+      "raw_text": "[01:11] 2号：先把这一个拍回来我看看嘛，后面是后面。老许你把那个图点开，那个第几页来着。"
+    },
+    {
+      "line_id": "TR-10",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 10,
+      "raw_text": "[01:21] 4号：十七，十七。"
+    },
+    {
+      "line_id": "TR-11",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 11,
+      "raw_text": "[01:24] 3号：17号墩是吧？我这图怎么上头是六，啊这到底哪边是上游？"
+    },
+    {
+      "line_id": "TR-12",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 12,
+      "raw_text": "[01:30] 4号：十七页，页码！等下。哎这张咋还是老的，他们昨天换给我。我发过群文件的，叫那个，最终确认版二。"
+    },
+    {
+      "line_id": "TR-13",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 13,
+      "raw_text": "[01:40] 2号：你们看这张照片，黑不溜秋，你要说它是七号我也相信，你说它是八号谁能......就去年这个，一百多张这种，给了我们个U盘，一条叫微信视频十一月什么什么，哎呀我翻死。"
+    },
+    {
+      "line_id": "TR-14",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 14,
+      "raw_text": "[01:58] 1号：就是画质不行。这个机器那个像素你给袁工讲一下。"
+    },
+    {
+      "line_id": "TR-15",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 15,
+      "raw_text": "[02:03] 2号：等一下，不光清楚，上头我怎么知道哪儿？你到时候再给我一百张我还是没办法。我拿去，他们会问这是哪一面，上次是在哪拍的，两次是不是一个位置，你说呢？"
+    },
+    {
+      "line_id": "TR-16",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 16,
+      "raw_text": "[02:17] 3号：咱们平常交是有没有，您那个现成表有吗？能给我个空的吗？"
+    },
+    {
+      "line_id": "TR-17",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 17,
+      "raw_text": "[02:23] 4号：有，桥的编号，墩的编号，哪一侧，还有那个文件名，文件名你不要给我个链接一过期，对不对。然后有一栏叫......叫病什么。"
+    },
+    {
+      "line_id": "TR-18",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 18,
+      "raw_text": "[02:34] 2号：先别跟她讲病害等级，这边我们检测单位自己签，他拍回来我能找着，给我取回来，原的东西我得有。去年他们拿一个画了圈的那种给我，点开就那么大。"
+    },
+    {
+      "line_id": "TR-19",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 19,
+      "raw_text": "[02:50] 不明：[货车经过]......你就写七跟八......不是今天，哦。喂？刚才信号不好。"
+    },
+    {
+      "line_id": "TR-20",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 20,
+      "raw_text": "[03:06] 1号：我问一下小林你那边上次是按六万八是吧，含，含上那个......"
+    },
+    {
+      "line_id": "TR-21",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 21,
+      "raw_text": "[03:12] 3号：您小点声，六八那个上回是您问我如果两个地方跑一次，大概怎么弄，我还没让他们算出差。你......等会儿车上说吧。"
+    },
+    {
+      "line_id": "TR-22",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 22,
+      "raw_text": "[03:26] 2号：走走走，楼上说，这讲话像喊一样。"
+    },
+    {
+      "line_id": "TR-23",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 23,
+      "raw_text": "片段 2"
+    },
+    {
+      "line_id": "TR-24",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 24,
+      "raw_text": "[00:00] 1号：[键盘声]你鼠标划过去。啊对，这个是袁......不是老许你发那个吗？"
+    },
+    {
+      "line_id": "TR-25",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 25,
+      "raw_text": "[00:08] 2号：上面那个写个八，下面是七。先看七嘛！这边平面图它印出来反着的，你那个把它转一转。"
+    },
+    {
+      "line_id": "TR-26",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 26,
+      "raw_text": "[00:22] 1号：那下周二，二十二号，你那机器能过来吧小林？能拍上吧？"
+    },
+    {
+      "line_id": "TR-27",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 27,
+      "raw_text": "[00:30] 3号：啊？我说周二之前能给您看个样子。机器过来要......那个进场的我都还没拿到。您上回电话里说一页的那个，哎袁工您说。"
+    },
+    {
+      "line_id": "TR-28",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 28,
+      "raw_text": "[00:38] 2号：[重叠]就先看一页，哪一座，哪个墩，什么时间拍的，能按你这个目录点回那个视频第几分钟几秒。我现在连去年那盘子都读不了。先不提进场。最好周一发我，周二我带去例会。"
+    },
+    {
+      "line_id": "TR-29",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 29,
+      "raw_text": "[00:58] 3号：周一......周一五点前我传给贺工一版，他转您。现在这个没拍的，我拿现成别的那个场景，打个样例两个字。不要别人以为我们已经来干过了。"
+    },
+    {
+      "line_id": "TR-30",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 30,
+      "raw_text": "[01:11] 4号：行啊，照片我们那个小表我中午到了给贺旭。不是你电脑上那个大表，大的有地址电话的不给，就那个小的。"
+    },
+    {
+      "line_id": "TR-31",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 31,
+      "raw_text": "[01:23] 1号：我这还有个事儿，用你们这个，是不是就给我们出那个桥梁的，那个检测结论也能有？我们报的时候最好写满一点。"
+    },
+    {
+      "line_id": "TR-32",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 32,
+      "raw_text": "[01:33] 2号：不用，你看我这个是巡查，测什么评什么是另外签的。你们那边别弄一起了。上次就是这个章盖不下来，拖了小半个月。"
+    },
+    {
+      "line_id": "TR-33",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 33,
+      "raw_text": "[01:49] 3号：那袁工，机器的价，呃，您是想买一台以后自己拍？我把那个也放......"
+    },
+    {
+      "line_id": "NOTE-01",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 1,
+      "raw_text": "12 月 18 日 11:58　手机便签"
+    },
+    {
+      "line_id": "NOTE-02",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 2,
+      "raw_text": "- 望桐桥，群里找“最终确认版二”，17页"
+    },
+    {
+      "line_id": "NOTE-03",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 3,
+      "raw_text": "- 袁工给我看去年那张，7号墩8号墩根本分不出来"
+    },
+    {
+      "line_id": "NOTE-04",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 4,
+      "raw_text": "- 能不能点照片直接跳到视频那几秒？"
+    },
+    {
+      "line_id": "NOTE-05",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 5,
+      "raw_text": "- 许工那个小表还没收到，催下贺工"
+    },
+    {
+      "line_id": "NOTE-06",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 6,
+      "raw_text": "- 周一5点前给贺工一页，记得写样例"
+    },
+    {
+      "line_id": "NOTE-07",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 7,
+      "raw_text": "- 6万8算的两座，只跑望桐怎么算？问闫姐"
+    },
+    {
+      "line_id": "NOTE-08",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 8,
+      "raw_text": "- 贺工他们想自己买一台？"
+    },
+    {
+      "line_id": "WX-01",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 1,
+      "raw_text": "12 月 18 日｜贺旭（沅砺工程）"
+    },
+    {
+      "line_id": "WX-02",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 2,
+      "raw_text": "13:46　贺旭：📎 望桐桥巡查影像索引.xlsx（表头 7 列：桥名 | 桥墩编号 | 朝向 | 拍摄时间 | 原始文件名 | 视频时间点 | 现场备注；第 1 行：望桐桥 | P07 | 其余空白）"
+    },
+    {
+      "line_id": "WX-03",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 3,
+      "raw_text": "13:48　贺旭：小许刚发我的。他填了个7号，你们照这个做一页就行"
+    },
+    {
+      "line_id": "WX-04",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 4,
+      "raw_text": "13:49　贺旭：公司名先别放，我拿去给袁工看下"
+    },
+    {
+      "line_id": "WX-05",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 5,
+      "raw_text": "13:52　贺旭：机器那个价单独发我哈，抬头开沅砺，别放袁工那份里"
+    },
+    {
+      "line_id": "WX-06",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 6,
+      "raw_text": "14:07　林可：行。你们自己用的话，按上回那套标准包报？"
+    },
+    {
+      "line_id": "WX-07",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 7,
+      "raw_text": "14:09　贺旭：我问问我们干活的，他们还提了个什么配件，晚上回你"
+    }
+  ],
+  "audit": {
+    "project_code": "CT-26110",
+    "project_name": "北洄河跨河桥梁水下巡查",
+    "executive_summary": "本次拜访确认了望桐桥的巡查需求，明确了影像索引表的格式要求，并讨论了设备采购的可能性。南渡桥的巡查尚未列入计划，需进一步沟通。",
+    "speakers": [
+      {
+        "raw_label": "1号",
+        "identified_name": "贺旭",
+        "organization": "沅砺工程服务有限公司",
+        "role_type": "proxy",
+        "evidence_ids": [
+          "TR-05"
+        ],
+        "hydrated_quotes": [
+          "[TR-05] [00:22] 1号：先放着吧。袁工！这个小林，沧停过来的，上回我给你讲那个水下的。她带的这个是那个样、不是样机，是里面那个头还是......"
+        ]
+      },
+      {
+        "raw_label": "2号",
+        "identified_name": "袁工",
+        "organization": "澄浦市桥梁养护中心",
+        "role_type": "owner",
+        "evidence_ids": [
+          "TR-05"
+        ],
+        "hydrated_quotes": [
+          "[TR-05] [00:22] 1号：先放着吧。袁工！这个小林，沧停过来的，上回我给你讲那个水下的。她带的这个是那个样、不是样机，是里面那个头还是......"
+        ]
+      },
+      {
+        "raw_label": "3号",
+        "identified_name": "林可",
+        "organization": "沧汀",
+        "role_type": "sales",
+        "evidence_ids": [
+          "TR-06"
+        ],
+        "hydrated_quotes": [
+          "[TR-06] [00:34] 3号：我今天就拿了两段别人同意给看的片，箱子是贺工他们的。我是林可。哎呀真是不好意思风太大了。就这座桥啊？"
+        ]
+      },
+      {
+        "raw_label": "4号",
+        "identified_name": "许工",
+        "organization": "沅砺工程服务有限公司",
+        "role_type": "proxy",
+        "evidence_ids": [
+          "TR-10"
+        ],
+        "hydrated_quotes": [
+          "[TR-10] [01:21] 4号：十七，十七。"
+        ]
+      }
+    ],
+    "asr_corrections": [
+      {
+        "raw_term": "沧停",
+        "normalized_term": "沧汀",
+        "evidence_id": "TR-05"
+      }
+    ],
+    "crm_diffs": [
+      {
+        "field_key": "scope",
+        "field_name": "巡查范围",
+        "old_value": "望桐桥、南渡桥",
+        "new_value": "仅望桐桥",
+        "change_type": "narrowed",
+        "audience_scope": "shared",
+        "reason": "南渡桥尚未列入计划",
+        "evidence_ids": [
+          "TR-07"
+        ],
+        "hydrated_quotes": [
+          "[TR-07] [00:46] 2号：现在脚底下这个？这个没有问题，前面绕过去，王桐桥，我们现在就卡它，另外一个，你说的另外一个南渡我现在都没列进去，那个跟那个，跟处里没谈呢。"
+        ]
+      },
+      {
+        "field_key": "budget",
+        "field_name": "预算",
+        "old_value": "6.8万元",
+        "new_value": "待确认",
+        "change_type": "update",
+        "audience_scope": "internal_only",
+        "reason": "原预算包含两座桥，现仅巡查一座",
+        "evidence_ids": [
+          "TR-20",
+          "NOTE-07"
+        ],
+        "hydrated_quotes": [
+          "[TR-20] [03:06] 1号：我问一下小林你那边上次是按六万八是吧，含，含上那个......",
+          "[NOTE-07] - 6万8算的两座，只跑望桐怎么算？问闫姐"
+        ]
+      }
+    ],
+    "redlines_and_risks": [
+      {
+        "severity": "P1_HIGH",
+        "category": "compliance_redline",
+        "title": "不得出具桥梁检测结论",
+        "detail": "沧汀仅提供水下观察设备及影像采集服务，不具备桥梁结构检测资质，不得代签或出具正式检测结论。",
+        "must_avoid": "“桥梁检测结论”",
+        "affected_roles": [
+          "owner"
+        ],
+        "evidence_ids": [
+          "TR-31",
+          "TR-32"
+        ],
+        "hydrated_quotes": [
+          "[TR-31] [01:23] 1号：我这还有个事儿，用你们这个，是不是就给我们出那个桥梁的，那个检测结论也能有？我们报的时候最好写满一点。",
+          "[TR-32] [01:33] 2号：不用，你看我这个是巡查，测什么评什么是另外签的。你们那边别弄一起了。上次就是这个章盖不下来，拖了小半个月。"
+        ]
+      }
+    ],
+    "open_questions": [
+      "望桐桥单独巡查的费用如何计算？",
+      "沅砺工程是否确定采购设备？如需采购，具体配置要求是什么？"
+    ],
+    "cross_project_alerts": [],
+    "partner_history_warnings": [],
+    "resolved_deadlines": [
+      {
+        "raw_phrase": "周一五点前",
+        "resolved_date": "2026-12-21（周一）17:00前",
+        "task_summary": "提交望桐桥巡查影像索引表样例",
+        "evidence_id": "TR-29"
+      },
+      {
+        "raw_phrase": "下周二",
+        "resolved_date": "2026-12-22（周二）",
+        "task_summary": "袁工将样例提交例会",
+        "evidence_id": "TR-26"
+      }
+    ],
+    "product_boundary_notes": [
+      "沧汀提供水下观察设备及配套影像采集服务，不具备第三方桥梁/大坝结构检测资质，不得代签或出具正式结构检测结论/病害等级评定报告。"
+    ],
+    "target_recipients": [
+      {
+        "recipient_role": "internal",
+        "recipient_name": "闫姐",
+        "channel": "微信",
+        "deadline": "2026-12-18",
+        "purpose": "确认望桐桥单独巡查费用",
+        "key_points": [
+          "原预算6.8万元包含两座桥"
+        ],
+        "must_exclude": [
+          "南渡桥"
+        ]
+      },
+      {
+        "recipient_role": "proxy",
+        "recipient_name": "贺旭",
+        "channel": "微信",
+        "deadline": "2026-12-21 17:00前",
+        "purpose": "提交望桐桥巡查影像索引表样例",
+        "key_points": [
+          "按许工提供的小表格式"
+        ],
+        "must_exclude": [
+          "公司名"
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "action_plan": [
+      {
+        "priority": "P1",
+        "owner": "贺旭",
+        "target_audience": "proxy",
+        "deadline": "2026-12-21 17:00前",
+        "task": "提交望桐桥巡查影像索引表样例",
+        "evidence_ids": [
+          "TR-29"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "袁工",
+        "target_audience": "internal",
+        "deadline": "2026-12-22",
+        "task": "将样例提交例会",
+        "evidence_ids": [
+          "TR-26"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "闫姐",
+        "target_audience": "internal",
+        "deadline": "2026-12-18",
+        "task": "确认望桐桥单独巡查费用",
+        "evidence_ids": [
+          "TR-07"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "待确认",
+        "target_audience": "internal",
+        "deadline": "待确认",
+        "task": "不得出具桥梁检测结论",
+        "evidence_ids": [
+          "TR-31",
+          "TR-32"
+        ]
+      }
+    ],
+    "role_drafts": [
+      {
+        "recipient_role": "internal",
+        "recipient_name": "闫姐",
+        "channel": "微信",
+        "deadline": "2026-12-18",
+        "purpose": "确认望桐桥单独巡查费用",
+        "isolation_boundary": [
+          "南渡桥"
+        ],
+        "draft_message": "闫姐您好，关于北洄河跨河桥梁水下巡查项目，现需确认望桐桥单独巡查的费用。原预算6.8万元包含两座桥，现仅巡查望桐桥，费用需重新计算。请提供相关费用明细。此外，沅砺工程是否确定采购设备？如需采购，请明确具体配置要求。请注意，沧汀仅提供水下观察设备及影像采集服务，不具备桥梁结构检测资质，不得代签或出具正式检测结论。请尽快回复，谢谢！",
+        "guardrail_passed": true,
+        "guardrail_notes": [],
+        "repaired": false
+      },
+      {
+        "recipient_role": "proxy",
+        "recipient_name": "贺旭",
+        "channel": "微信",
+        "deadline": "2026-12-21 17:00前",
+        "purpose": "提交望桐桥巡查影像索引表样例",
+        "isolation_boundary": [
+          "公司名",
+          "物理隔离字段：预算（internal_only）"
+        ],
+        "draft_message": "贺旭您好，关于北洄河跨河桥梁水下巡查项目，请于2026年12月21日（周一）17:00前提交望桐桥巡查影像索引表样例，格式请参照许工提供的小表。请注意，本次巡查范围已调整为仅限望桐桥，南渡桥尚未列入计划。影像采集服务仅提供设备支持，不涉及第三方桥梁检测资质或出具正式检测结论。如有疑问，请及时联系。谢谢！",
+        "guardrail_passed": false,
+        "guardrail_notes": [
+          "NO_STRUCTURAL_INSPECTION_CLAIM：仅提供水下观察与影像采集，不能承诺正式结构检测或评定。"
+        ],
+        "repaired": false
+      }
+    ]
+  },
+  "verification": {
+    "total_ids_checked": 12,
+    "valid_ids": 12,
+    "grounding_rate": 1.0,
+    "redline_checks_passed": false,
+    "repair_triggered": true,
+    "repair_attempts": 1,
+    "issues": [
+      {
+        "issue_type": "redline_violation",
+        "location": "plan.role_drafts[1].draft_message",
+        "detail": "NO_STRUCTURAL_INSPECTION_CLAIM：仅提供水下观察与影像采集，不能承诺正式结构检测或评定。",
+        "fixed_by_repair": false
+      }
+    ]
+  },
+  "traces": [
+    {
+      "step": "indexer",
+      "kind": "stage_done",
+      "title": "行号索引锚点预处理完成",
+      "detail": "共建立 58 条原子证据行（CRM/TR/NOTE/WX/UPD）。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "stage_start",
+      "title": "Stage 1 · 发起确定性工具核查（串单检索 & 北京时间日历）",
+      "detail": "模型提取实体词与相对时间，并发调用本地确定性工具。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_call",
+      "title": "调用工具 `search_crm_projects`",
+      "detail": "{\"query_terms\": [\"北洄河\", \"跨河桥梁\", \"水下巡查\", \"望桐桥\", \"南渡桥\"], \"current_project_code\": \"CT-26110\"}",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "search_crm_projects"
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_result",
+      "title": "工具 `search_crm_projects` 返回结果",
+      "detail": "串单命中：无异项目命中；历史代理商风控：0 条。",
+      "latency_ms": 2,
+      "meta": {
+        "tool": "search_crm_projects",
+        "result": {
+          "cross_project_matches": [],
+          "partner_history": []
+        }
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_call",
+      "title": "调用工具 `resolve_beijing_deadlines`",
+      "detail": "{\"visit_date\": \"2026-12-18\", \"relative_phrases\": [\"周一五点前\", \"周二之前\", \"下周二\", \"周一发我\", \"周二我带去例会\"]}",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "resolve_beijing_deadlines"
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_result",
+      "title": "工具 `resolve_beijing_deadlines` 返回结果",
+      "detail": "成功换算 2 个精确北京时间节点。",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "resolve_beijing_deadlines",
+        "result": {
+          "resolved_items": [
+            {
+              "raw_phrase": "周一五点前",
+              "resolved_date": "2026-12-21（周一）17:00前",
+              "weekday": "周一",
+              "note": "北京时间"
+            },
+            {
+              "raw_phrase": "下周二",
+              "resolved_date": "2026-12-22（周二）",
+              "weekday": "周二",
+              "note": "北京时间"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "stage1_audit",
+      "kind": "stage_start",
+      "title": "Stage 1 · 生成结构化拜访审计（消歧 / CRM Diff / 红线 / 串单）",
+      "detail": "结合工具结果按权威优先级裁决冲突，并绑定行号证据 ID。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_audit",
+      "kind": "stage_done",
+      "title": "Stage 1 拜访审计完成（首屏已就绪）",
+      "detail": "识别 4 位说话人、2 项 CRM 差异、1 条红线风险、0 条串单告警。",
+      "latency_ms": 16791,
+      "meta": {}
+    },
+    {
+      "step": "stage2_plan",
+      "kind": "stage_start",
+      "title": "Stage 2 · 物理上下文隔离 + 并行生成行动清单与 2 份角色草稿",
+      "detail": "业主草稿调用前物理剔除跨项目串单与代理/内部隔离字段，使用 asyncio.gather 并发生成。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage2_plan",
+      "kind": "stage_done",
+      "title": "Stage 2 并行草稿与行动清单生成完成",
+      "detail": "共生成 4 项行动、2 份角色隔离草稿。",
+      "latency_ms": 5734,
+      "meta": {}
+    },
+    {
+      "step": "stage3_verify",
+      "kind": "verifier",
+      "title": "Stage 3 · 确定性溯源校验 & 独立红线护栏扫描",
+      "detail": "逐项核验行号 ID、金额锚点、静态红线正则、中文数字归一与跨项目串单隔离盾。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "verification",
+      "kind": "self_repair",
+      "title": "尝试局部修复草稿",
+      "detail": "修订后仍有红线违规，原草稿仍标记为未通过。",
+      "latency_ms": 2664,
+      "meta": {
+        "location": "plan.role_drafts[1].draft_message",
+        "passed": false,
+        "prompt_tokens": 372,
+        "completion_tokens": 108
+      }
+    },
+    {
+      "step": "stage3_verify",
+      "kind": "stage_done",
+      "title": "Stage 3 确定性校验完成",
+      "detail": "行号溯源率 100%（12/12），红线护栏存在未修复告警，触发局部自愈 1 次。",
+      "latency_ms": 2666,
+      "meta": {}
+    }
+  ],
+  "is_cached_snapshot": true
+}

@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 
 
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_DEFAULT_MODEL = "deepseek/deepseek-chat"
 
 
 @dataclass(frozen=True)

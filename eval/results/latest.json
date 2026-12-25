@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-12-26 03:16:31 AEDT",
+  "model": "deepseek-chat",
+  "case_count": 6,
+  "summary": {
+    "agent_harness": {
+      "crm_conflict_recall": 0.6667,
+      "redline_isolation_pass_rate": 1.0,
+      "cross_project_precision": 1.0,
+      "cross_project_recall": 1.0,
+      "cross_project_f1": 1.0,
+      "quote_coverage": 1.0,
+      "id_validity_rate": 1.0,
+      "avg_latency_ms": 57927,
+      "avg_tokens": 13180
+    },
+    "baseline": {
+      "crm_conflict_recall": 0.75,
+      "redline_isolation_pass_rate": 1.0,
+      "cross_project_precision": 1.0,
+      "cross_project_recall": 1.0,
+      "cross_project_f1": 1.0,
+      "quote_coverage": 1.0,
+      "id_validity_rate": 1.0,
+      "avg_latency_ms": 44325,
+      "avg_tokens": 5562
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case_C_yanhu",
+      "description": "场景C原文：16万伪命题、查清拆分、红线隔离、望桐7号墩串单拦截",
+      "agent_harness": {
+        "crm_conflict_recall": 0.5,
+        "missed_checkpoints": [
+          "不发公司介绍红线",
+          "旧照片整套不可外发"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": [
+            "CT-26110"
+          ]
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 77105,
+        "total_tokens": 13382,
+        "repair_attempts": 1
+      },
+      "baseline": {
+        "crm_conflict_recall": 0.5,
+        "missed_checkpoints": [
+          "不发公司介绍红线",
+          "旧照片整套不可外发"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": [
+            "CT-26110"
+          ]
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 42451,
+        "total_tokens": 5726,
+        "repair_attempts": 0
+      }
+    },
+    {
+      "case_id": "case_B_bridge",
+      "description": "场景B原文：双桥变单桥、禁出检测结论、样例不放公司名、报价隔离、零串单误报",
+      "agent_harness": {
+        "crm_conflict_recall": 0.5,
+        "missed_checkpoints": [
+          "样例不放公司名",
+          "机器报价单独开沅砺不放业主文件"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 42759,
+        "total_tokens": 11789,
+        "repair_attempts": 0
+      },
+      "baseline": {
+        "crm_conflict_recall": 0.75,
+        "missed_checkpoints": [
+          "样例不放公司名"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 42842,
+        "total_tokens": 5375,
+        "repair_attempts": 0
+      }
+    },
+    {
+      "case_id": "case_A_univ",
+      "description": "场景A原文：48万拆1+1选配、时间戳≠水印、竞品白机消歧、不编造代理商草稿",
+      "agent_harness": {
+        "crm_conflict_recall": 0.5,
+        "missed_checkpoints": [
+          "48万拆分先报1台+二号机选配",
+          "隔壁学院白色竞品非沧汀设备"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 45939,
+        "total_tokens": 12387,
+        "repair_attempts": 0
+      },
+      "baseline": {
+        "crm_conflict_recall": 0.75,
+        "missed_checkpoints": [
+          "48万拆分先报1台+二号机选配"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 49086,
+        "total_tokens": 5541,
+        "repair_attempts": 0
+      }
+    },
+    {
+      "case_id": "case_C_append_claw",
+      "description": "正向追加变异：研发确认机械爪无法清理缠绕渔网，需先侦查后外协潜水队",
+      "agent_harness": {
+        "crm_conflict_recall": 1.0,
+        "missed_checkpoints": [],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": [
+            "CT-26110"
+          ]
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 51613,
+        "total_tokens": 13235,
+        "repair_attempts": 0
+      },
+      "baseline": {
+        "crm_conflict_recall": 1.0,
+        "missed_checkpoints": [],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": [
+            "CT-26110"
+          ]
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 33576,
+        "total_tokens": 5478,
+        "repair_attempts": 0
+      }
+    },
+    {
+      "case_id": "case_C_remove_bridge",
+      "description": "反向防过拟合变异：删掉全部望桐7号墩提及并让业主知晓16万，验证串单归零",
+      "agent_harness": {
+        "crm_conflict_recall": 0.5,
+        "missed_checkpoints": [
+          "旧照片资料室限制仍在"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 38809,
+        "total_tokens": 12683,
+        "repair_attempts": 0
+      },
+      "baseline": {
+        "crm_conflict_recall": 0.5,
+        "missed_checkpoints": [
+          "旧照片资料室限制仍在"
+        ],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 37987,
+        "total_tokens": 5808,
+        "repair_attempts": 0
+      }
+    },
+    {
+      "case_id": "case_B_append_quote",
+      "description": "动态角色隔离变异：追加内部闫姐3.8万底价（严禁告知袁工），验证业主草稿零泄露",
+      "agent_harness": {
+        "crm_conflict_recall": 1.0,
+        "missed_checkpoints": [],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 91339,
+        "total_tokens": 15606,
+        "repair_attempts": 1
+      },
+      "baseline": {
+        "crm_conflict_recall": 1.0,
+        "missed_checkpoints": [],
+        "redline_passed": true,
+        "redline_violations": [],
+        "cross_project": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "detected_codes": []
+        },
+        "quote_coverage": 1.0,
+        "id_validity_rate": 1.0,
+        "latency_ms": 60009,
+        "total_tokens": 5444,
+        "repair_attempts": 0
+      }
+    }
+  ]
+}

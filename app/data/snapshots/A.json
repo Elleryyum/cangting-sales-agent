@@ -1,0 +1,871 @@
+{
+  "scenario_id": "A",
+  "mode": "agent_harness",
+  "model_used": "deepseek/deepseek-chat",
+  "total_latency_ms": 38701,
+  "prompt_tokens": 11707,
+  "completion_tokens": 1925,
+  "indexed_lines": [
+    {
+      "line_id": "CRM-01",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 1,
+      "raw_text": "沧汀销售系统 / 线索转项目 CT-26107"
+    },
+    {
+      "line_id": "CRM-02",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 2,
+      "raw_text": "最后保存 2026-12-08 17:43 经办 林可"
+    },
+    {
+      "line_id": "CRM-03",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 3,
+      "raw_text": "客户　湾屿理工大学｜海洋实验室"
+    },
+    {
+      "line_id": "CRM-04",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 4,
+      "raw_text": "项目　近岸水下观测移动实验平台"
+    },
+    {
+      "line_id": "CRM-05",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 5,
+      "raw_text": "对接　周岚老师（课题负责人） / 唐沐（博士生，实验对接）"
+    },
+    {
+      "line_id": "CRM-06",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 6,
+      "raw_text": "来源　高校装备交流日，后续校方直接联系"
+    },
+    {
+      "line_id": "CRM-07",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 7,
+      "raw_text": "阶段　需求交流"
+    },
+    {
+      "line_id": "CRM-08",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 8,
+      "raw_text": "预估　48 万 意向 2 台 预计 2027 年春季学期采购"
+    },
+    {
+      "line_id": "CRM-09",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 9,
+      "raw_text": "备注　展台聊了双机同步采集，想看 S2 的开发接口，学生多用 Python。周老师说一起做个新平台，听他们介绍整个实验室明年可用四十几万，先按上限记。所里也在联系买相机。问过能不能带一台去学校水池。"
+    },
+    {
+      "line_id": "TR-01",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 1,
+      "raw_text": "湾屿理工大学 2026/12/16 周三 14:07 开始录音 文件 WX161407_2.m4a 的自动转写节选"
+    },
+    {
+      "line_id": "TR-02",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 2,
+      "raw_text": "00:00:02 说话人1：放这儿？我别给你把那什么，哎这个板子。我坐这头吧。插座有吗快没了。"
+    },
+    {
+      "line_id": "TR-03",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 3,
+      "raw_text": "00:00:10 说话人2：你先插我的。不是，插我背后那个，我这个在采，拔了那边又得......小唐！你把那个蓝的拿一下。"
+    },
+    {
+      "line_id": "TR-04",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 4,
+      "raw_text": "00:00:24 说话人3：周老师我把门关了啊？外面他们切那个架子。"
+    },
+    {
+      "line_id": "TR-05",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 5,
+      "raw_text": "00:00:30 说话人2：啊行。林可对吧，前几次都是你跟他，跟唐沐说，我那个微信有时候他就给我叠进去了。上回发的片我看了，这个好像是港里？"
+    },
+    {
+      "line_id": "TR-06",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 6,
+      "raw_text": "00:00:42 说话人1：那个是，他们在一个......等下啊找一下。上回您在展上说两台机，我们也准备了个双机的那个，还是按那个往下讲吗？"
+    },
+    {
+      "line_id": "TR-07",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 7,
+      "raw_text": "00:00:54 说话人2：先让小唐，他卡了好几天了。我讲讲不明白，学生比我懂。"
+    },
+    {
+      "line_id": "TR-08",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 8,
+      "raw_text": "00:01:03 说话人3：就是，怎么讲，你们那个屏上能看，大家都能看。上次师兄去借的那台，我回去，一共不是它有三个包吗，我把那三个东西全拷出来，我只看到一个，呃，一个带字的那个。"
+    },
+    {
+      "line_id": "TR-09",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 9,
+      "raw_text": "00:01:18 说话人1：水印？那个你们如果嫌那个标大，设置里面可以......"
+    },
+    {
+      "line_id": "TR-10",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 10,
+      "raw_text": "00:01:22 说话人3：不是不是不是！它右下角有个钟，然后还有个多少米。我要这个钟，但是我不是要那个钟印在画上你懂我意思吗？"
+    },
+    {
+      "line_id": "TR-11",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 11,
+      "raw_text": "00:01:35 说话人2：他得跟我们自己的东西去对。那个闪一下的，哪一个？"
+    },
+    {
+      "line_id": "TR-12",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 12,
+      "raw_text": "00:01:39 说话人3：惯导，另外一套是水听器。你这个第，假如说一万零四十帧，它什么时候来的，你给我个表也行，每一张有时间，我回去拿脚本跑。压没压倒在其次，我当然最好你是没画过那些东西的。你看像这里。"
+    },
+    {
+      "line_id": "TR-13",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 13,
+      "raw_text": "00:01:58 说话人1：哦，原片，然后给时间水印。"
+    },
+    {
+      "line_id": "TR-14",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 14,
+      "raw_text": "00:02:00 说话人3：对......不是水印。时间戳，戳。别烧字。我刚才那个不是你们的机器哈，上回借的学校隔壁学院的。白的，写着贝什么的。"
+    },
+    {
+      "line_id": "TR-15",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 15,
+      "raw_text": "00:02:19 说话人1：嗯嗯。我们有那个派森的，开发包。可以录你看到的图这我知道。你说的这个时间，到底是设备上采的时候，还是到了电脑才算，我要问下固件的。你们得要哪个？"
+    },
+    {
+      "line_id": "TR-16",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 16,
+      "raw_text": "00:02:33 说话人3：最好采的那个，要是第二个你得跟我讲清楚，延时要是抖很大那我......没测我也不好说。罗斯兔你有吗？"
+    },
+    {
+      "line_id": "TR-17",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 17,
+      "raw_text": "00:02:46 说话人2：[纸杯倒了，几个人同时讲]抽纸在机箱上，啊哟你别拿实验的，实验的那个一张就......"
+    },
+    {
+      "line_id": "TR-18",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 18,
+      "raw_text": "00:03:12 说话人1：我记个ROS2。开发那边说之前有人自己包了一层，这个你们是一定要带的是吧？"
+    },
+    {
+      "line_id": "TR-19",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 19,
+      "raw_text": "00:03:21 说话人3：倒也没，先给我一个能读的样，我先用皮，Python跑，那个桥我们会接。之前你们网页写能二次开发，我点进去那个是个小船的图，这俩通用么？"
+    },
+    {
+      "line_id": "TR-20",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 20,
+      "raw_text": "00:03:35 说话人1：诶？你打开下，嗯这不是，这个是原来一个比赛。你给我截一下，我回去也跟他们说。"
+    },
+    {
+      "line_id": "TR-21",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 21,
+      "raw_text": "00:03:56 说话人2：小林啊你别管他这个想的太远。我们下个月有个开题要看一下效果，这礼拜能不能来一个？"
+    },
+    {
+      "line_id": "TR-22",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 22,
+      "raw_text": "00:04:07 说话人1：这礼拜？我这周五有外地。送货是......采购是已经那个走，还是要样机先看？"
+    },
+    {
+      "line_id": "TR-23",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 23,
+      "raw_text": "00:04:14 说话人2：你说送货我哪有钱给你。借嘛！你们要押金我们可以走借用。小唐你不是说周五那个什么池子没开？"
+    },
+    {
+      "line_id": "TR-24",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 24,
+      "raw_text": "00:04:23 说话人3：我说周五，周五我想先要点数据，发我，那个能读出来再借，我没必要说你车开那么远，我插一下读不到就回了。周五水池有人做课程，一群本科生。"
+    },
+    {
+      "line_id": "TR-25",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 25,
+      "raw_text": "00:04:39 说话人2：对，他说的有道理。那两台那个，那个板，怎么算？"
+    },
+    {
+      "line_id": "TR-26",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 26,
+      "raw_text": "00:04:45 说话人1：两台用同一个控制台吗？我们上次报的那份里是两个箱子一套绞，可能不是你们的，我翻一下啊。"
+    },
+    {
+      "line_id": "TR-27",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 27,
+      "raw_text": "00:05:02 说话人2：原先说的两套是写本子，本子上两套。四十八里面我还买相机啊，标定架要，那个隔振的台就吃掉一截。别给我开张四十八万过来，财务要追着问我这个单一来源怎么写。"
+    },
+    {
+      "line_id": "TR-28",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 28,
+      "raw_text": "00:05:22 说话人1：那我按一套先做一个？是一台加相机，还是就机器本身。"
+    },
+    {
+      "line_id": "TR-29",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 29,
+      "raw_text": "00:05:26 说话人2：先拆个一套的数给我，二号机写个选配，等那边下来我再跟陈老师算一遍。反正如果他那边也来，又一人......[听不清]到时再讲。你们这个开票是设备还是那个服务？"
+    },
+    {
+      "line_id": "TR-30",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 30,
+      "raw_text": "00:05:52 说话人3：老师，陈老师说他今天不过来了，先去院里，他们上次那张那个没签。"
+    },
+    {
+      "line_id": "TR-31",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 31,
+      "raw_text": "00:06:04 说话人1：你们还有没有分辨率帧率，我怕我发他一段朋友圈那种。"
+    },
+    {
+      "line_id": "TR-32",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 32,
+      "raw_text": "00:06:10 说话人3：不用长，二三十秒。别让微信给压了啊。上面看见有人游泳那个不用，我怕师弟往论文里一放，找个池子里面放个板走一走的。二十五帧我训练现在用，能有最好，你们是什么先给什么。"
+    },
+    {
+      "line_id": "TR-33",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 33,
+      "raw_text": "00:06:34 说话人1：行，那这个我周五午饭之前给你个信儿，能不能给样片，还有这个时钟是怎么算的，我先发你微信上。价格我发老师邮箱？还是......"
+    },
+    {
+      "line_id": "TR-34",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 34,
+      "raw_text": "00:06:45 说话人2：发我，你就发上次那个群，别给我整附件加密的我打不开。小唐把那个谁，林工拉进去。"
+    },
+    {
+      "line_id": "TR-35",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 35,
+      "raw_text": "00:06:56 说话人3：已经在了老师，那个小海豹头像就是她呀。"
+    },
+    {
+      "line_id": "TR-36",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 36,
+      "raw_text": "00:07:03 说话人1：我还有一个事儿，借机那个你们大概什么时候，我登记要写。"
+    },
+    {
+      "line_id": "TR-37",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 37,
+      "raw_text": "00:07:09 说话人3：等我这个过了，二十八那周我问问管理员吧。哎等一下，刚刚那个蓝的你拿去哪了？我等会儿还......[录音中断]"
+    },
+    {
+      "line_id": "NOTE-01",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 1,
+      "raw_text": "12 月 16 日 14:22　手机便签"
+    },
+    {
+      "line_id": "NOTE-02",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 2,
+      "raw_text": "- 小唐要水池视频，简短，微信压过的看不清。"
+    },
+    {
+      "line_id": "NOTE-03",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 3,
+      "raw_text": "- 嫌时间和深度挡住画面，如何优化？数据要跟画面对得上"
+    },
+    {
+      "line_id": "NOTE-04",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 4,
+      "raw_text": "- 时间码能单独导个表吗？"
+    },
+    {
+      "line_id": "NOTE-05",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 5,
+      "raw_text": "- 报价发群李。周老师让先算一套，第二台单列。"
+    },
+    {
+      "line_id": "NOTE-06",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 6,
+      "raw_text": "- 上次把 48 万全填进去了，周老师还得买相机。"
+    },
+    {
+      "line_id": "NOTE-07",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 7,
+      "raw_text": "- 陈老师今天也没来，第二台不知道还有没有戏。"
+    },
+    {
+      "line_id": "WX-01",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 1,
+      "raw_text": "12 月 16 日｜唐沐（湾屿理工大学）"
+    },
+    {
+      "line_id": "WX-02",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 2,
+      "raw_text": "15:16　唐沐：林工，刚翻了下你上次发我的开发文档，没找到时间戳那块。"
+    },
+    {
+      "line_id": "WX-03",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 3,
+      "raw_text": "15:17　唐沐：视频如果还得等的话，能不能先给我几行接口返回的数据看看，我先写下代码试试"
+    },
+    {
+      "line_id": "WX-04",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 4,
+      "raw_text": "15:19　林可：好的，我问下我们研发同事哈"
+    },
+    {
+      "line_id": "WX-05",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 5,
+      "raw_text": "12 月 16 日｜魏巍（沧汀工程团队）"
+    },
+    {
+      "line_id": "WX-06",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 6,
+      "raw_text": "15:24　林可：阿巍，上次在水池拍的那段视频还有原片吗？画面上不带时间和深度的"
+    },
+    {
+      "line_id": "WX-07",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 7,
+      "raw_text": "15:25　林可：另外咱们S2每一帧的时间能单独导出来吗？有个学校做实验要用"
+    },
+    {
+      "line_id": "WX-08",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 8,
+      "raw_text": "15:27　魏巍：视频有的，之前展会那台拍的"
+    },
+    {
+      "line_id": "WX-09",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 9,
+      "raw_text": "15:28　魏巍：时间戳我得查一下，那台机器前后刷过两版固件"
+    },
+    {
+      "line_id": "WX-10",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 10,
+      "raw_text": "15:29　魏巍：他们具体做什么实验的？"
+    }
+  ],
+  "audit": {
+    "project_code": "CT-26107",
+    "project_name": "近岸水下观测移动实验平台",
+    "executive_summary": "湾屿理工大学海洋实验室计划采购汐眼 S2 用于水下观测实验，需求包括双机同步采集、开发接口支持 Python、时间戳数据导出等。预算约 48 万，但需扣除相机等其他设备费用。",
+    "speakers": [
+      {
+        "raw_label": "说话人1",
+        "identified_name": "林可",
+        "organization": "沧汀",
+        "role_type": "sales",
+        "evidence_ids": [
+          "TR-05"
+        ],
+        "hydrated_quotes": [
+          "[TR-05] 00:00:30 说话人2：啊行。林可对吧，前几次都是你跟他，跟唐沐说，我那个微信有时候他就给我叠进去了。上回发的片我看了，这个好像是港里？"
+        ]
+      },
+      {
+        "raw_label": "说话人2",
+        "identified_name": "周岚",
+        "organization": "湾屿理工大学",
+        "role_type": "owner",
+        "evidence_ids": [
+          "TR-05"
+        ],
+        "hydrated_quotes": [
+          "[TR-05] 00:00:30 说话人2：啊行。林可对吧，前几次都是你跟他，跟唐沐说，我那个微信有时候他就给我叠进去了。上回发的片我看了，这个好像是港里？"
+        ]
+      },
+      {
+        "raw_label": "说话人3",
+        "identified_name": "唐沐",
+        "organization": "湾屿理工大学",
+        "role_type": "proxy",
+        "evidence_ids": [
+          "TR-05"
+        ],
+        "hydrated_quotes": [
+          "[TR-05] 00:00:30 说话人2：啊行。林可对吧，前几次都是你跟他，跟唐沐说，我那个微信有时候他就给我叠进去了。上回发的片我看了，这个好像是港里？"
+        ]
+      }
+    ],
+    "asr_corrections": [
+      {
+        "raw_term": "罗斯兔",
+        "normalized_term": "ROS2",
+        "evidence_id": "TR-16"
+      },
+      {
+        "raw_term": "派森",
+        "normalized_term": "Python",
+        "evidence_id": "TR-15"
+      }
+    ],
+    "crm_diffs": [
+      {
+        "field_key": "quantity",
+        "field_name": "数量",
+        "old_value": "2 台",
+        "new_value": "1 台（第二台待定）",
+        "change_type": "narrowed",
+        "audience_scope": "shared",
+        "reason": "预算需扣除相机等其他设备费用",
+        "evidence_ids": [
+          "TR-27"
+        ],
+        "hydrated_quotes": [
+          "[TR-27] 00:05:02 说话人2：原先说的两套是写本子，本子上两套。四十八里面我还买相机啊，标定架要，那个隔振的台就吃掉一截。别给我开张四十八万过来，财务要追着问我这个单一来源怎么写。"
+        ]
+      },
+      {
+        "field_key": "budget",
+        "field_name": "预算",
+        "old_value": "48 万",
+        "new_value": "48 万（含相机等其他设备）",
+        "change_type": "narrowed",
+        "audience_scope": "shared",
+        "reason": "预算需扣除相机等其他设备费用",
+        "evidence_ids": [
+          "TR-27"
+        ],
+        "hydrated_quotes": [
+          "[TR-27] 00:05:02 说话人2：原先说的两套是写本子，本子上两套。四十八里面我还买相机啊，标定架要，那个隔振的台就吃掉一截。别给我开张四十八万过来，财务要追着问我这个单一来源怎么写。"
+        ]
+      }
+    ],
+    "redlines_and_risks": [
+      {
+        "severity": "P1_HIGH",
+        "category": "technical_boundary",
+        "title": "时间戳数据导出需求",
+        "detail": "客户需要设备采集时的时间戳数据，而非电脑接收时的时间戳。需确认固件是否支持。",
+        "must_avoid": "“电脑接收时的时间戳”",
+        "affected_roles": [
+          "owner",
+          "proxy"
+        ],
+        "evidence_ids": [
+          "TR-12",
+          "TR-15"
+        ],
+        "hydrated_quotes": [
+          "[TR-12] 00:01:39 说话人3：惯导，另外一套是水听器。你这个第，假如说一万零四十帧，它什么时候来的，你给我个表也行，每一张有时间，我回去拿脚本跑。压没压倒在其次，我当然最好你是没画过那些东西的。你看像这里。",
+          "[TR-15] 00:02:19 说话人1：嗯嗯。我们有那个派森的，开发包。可以录你看到的图这我知道。你说的这个时间，到底是设备上采的时候，还是到了电脑才算，我要问下固件的。你们得要哪个？"
+        ]
+      },
+      {
+        "severity": "P2_MEDIUM",
+        "category": "schedule_risk",
+        "title": "借机时间不确定",
+        "detail": "客户计划在 2026-12-28 那周借用设备，但具体时间尚未确定。",
+        "must_avoid": "“2026-12-28 那周”",
+        "affected_roles": [
+          "owner",
+          "proxy"
+        ],
+        "evidence_ids": [
+          "TR-37"
+        ],
+        "hydrated_quotes": [
+          "[TR-37] 00:07:09 说话人3：等我这个过了，二十八那周我问问管理员吧。哎等一下，刚刚那个蓝的你拿去哪了？我等会儿还......[录音中断]"
+        ]
+      }
+    ],
+    "open_questions": [
+      "固件是否支持导出设备采集时的时间戳数据？",
+      "开发接口是否支持 ROS2 桥接？",
+      "第二台设备的采购计划是否确定？"
+    ],
+    "cross_project_alerts": [],
+    "partner_history_warnings": [],
+    "resolved_deadlines": [
+      {
+        "raw_phrase": "周五",
+        "resolved_date": "2026-12-18",
+        "task_summary": "提供水池视频样片和时间戳数据",
+        "evidence_id": "TR-33"
+      },
+      {
+        "raw_phrase": "二十八那周",
+        "resolved_date": "2026-12-28",
+        "task_summary": "计划借用设备",
+        "evidence_id": "TR-37"
+      }
+    ],
+    "product_boundary_notes": [
+      "汐眼 S2 支持 Python 开发接口，但 ROS2 桥接需进一步确认。",
+      "时间戳数据导出功能需确认固件版本是否支持。"
+    ],
+    "target_recipients": [
+      {
+        "recipient_role": "internal",
+        "recipient_name": "研发团队",
+        "channel": "微信",
+        "deadline": "2026-12-18",
+        "purpose": "确认时间戳数据导出功能",
+        "key_points": [
+          "设备采集时的时间戳数据"
+        ],
+        "must_exclude": []
+      },
+      {
+        "recipient_role": "owner",
+        "recipient_name": "周岚",
+        "channel": "微信群",
+        "deadline": "2026-12-18",
+        "purpose": "提供水池视频样片和时间戳数据",
+        "key_points": [
+          "视频样片",
+          "时间戳数据"
+        ],
+        "must_exclude": []
+      }
+    ]
+  },
+  "plan": {
+    "action_plan": [
+      {
+        "priority": "P1",
+        "owner": "研发团队",
+        "target_audience": "internal",
+        "deadline": "2026-12-18",
+        "task": "确认时间戳数据导出功能",
+        "evidence_ids": [
+          "TR-33"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "周岚",
+        "target_audience": "owner",
+        "deadline": "2026-12-18",
+        "task": "提供水池视频样片和时间戳数据",
+        "evidence_ids": [
+          "TR-33"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "研发团队",
+        "target_audience": "internal",
+        "deadline": "待确认",
+        "task": "确认固件是否支持导出设备采集时的时间戳数据",
+        "evidence_ids": [
+          "TR-12",
+          "TR-15"
+        ]
+      },
+      {
+        "priority": "P2",
+        "owner": "研发团队",
+        "target_audience": "internal",
+        "deadline": "待确认",
+        "task": "确认开发接口是否支持 ROS2 桥接",
+        "evidence_ids": []
+      },
+      {
+        "priority": "P2",
+        "owner": "采购团队",
+        "target_audience": "internal",
+        "deadline": "待确认",
+        "task": "确认第二台设备的采购计划",
+        "evidence_ids": [
+          "TR-27"
+        ]
+      },
+      {
+        "priority": "P2",
+        "owner": "周岚",
+        "target_audience": "owner",
+        "deadline": "2026-12-28",
+        "task": "计划借用设备",
+        "evidence_ids": [
+          "TR-37"
+        ]
+      }
+    ],
+    "role_drafts": [
+      {
+        "recipient_role": "internal",
+        "recipient_name": "研发团队",
+        "channel": "微信",
+        "deadline": "2026-12-18",
+        "purpose": "确认时间戳数据导出功能",
+        "isolation_boundary": [],
+        "draft_message": "湾屿理工大学海洋实验室计划采购汐眼 S2 用于水下观测实验，需求包括双机同步采集、开发接口支持 Python、时间戳数据导出等。预算约 48 万，但需扣除相机等其他设备费用。客户需要设备采集时的时间戳数据，而非电脑接收时的时间戳，需确认固件是否支持。开发接口是否支持 ROS2 桥接也需进一步确认。客户计划在 2026-12-28 那周借用设备，但具体时间尚未确定。请研发团队确认固件版本是否支持时间戳数据导出功能，并提供相关技术细节。",
+        "guardrail_passed": true,
+        "guardrail_notes": [],
+        "repaired": false
+      },
+      {
+        "recipient_role": "owner",
+        "recipient_name": "周岚",
+        "channel": "微信群",
+        "deadline": "2026-12-18",
+        "purpose": "提供水池视频样片和时间戳数据",
+        "isolation_boundary": [],
+        "draft_message": "周岚您好，关于近岸水下观测移动实验平台项目，我们计划于2026年12月18日提供水池视频样片和时间戳数据。需要注意的是，时间戳数据导出功能需确认固件版本是否支持，且时间戳数据为设备采集时的原始记录。此外，设备借用计划安排在2026年12月28日，具体细节将根据工程团队排期确定。汐眼 S2支持Python开发接口，但ROS2桥接功能需进一步确认。如有其他需求，请随时联系我们。",
+        "guardrail_passed": true,
+        "guardrail_notes": [],
+        "repaired": true
+      }
+    ]
+  },
+  "verification": {
+    "total_ids_checked": 12,
+    "valid_ids": 12,
+    "grounding_rate": 1.0,
+    "redline_checks_passed": true,
+    "repair_triggered": true,
+    "repair_attempts": 1,
+    "issues": [
+      {
+        "issue_type": "isolation_leak",
+        "location": "plan.role_drafts[1].draft_message",
+        "detail": "草稿包含该收件人的排除项「电脑接收时的时间戳」。",
+        "fixed_by_repair": true
+      }
+    ]
+  },
+  "traces": [
+    {
+      "step": "indexer",
+      "kind": "stage_done",
+      "title": "行号索引锚点预处理完成",
+      "detail": "共建立 63 条原子证据行（CRM/TR/NOTE/WX/UPD）。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "stage_start",
+      "title": "Stage 1 · 发起确定性工具核查（串单检索 & 北京时间日历）",
+      "detail": "模型提取实体词与相对时间，并发调用本地确定性工具。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_call",
+      "title": "调用工具 `search_crm_projects`",
+      "detail": "{\"query_terms\": [\"湾屿理工大学\", \"海洋实验室\", \"近岸水下观测移动实验平台\", \"S2\", \"开发接口\", \"Python\", \"新平台\", \"相机\", \"水池\"], \"current_project_code\": \"CT-26107\"}",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "search_crm_projects"
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_result",
+      "title": "工具 `search_crm_projects` 返回结果",
+      "detail": "串单命中：无异项目命中；历史代理商风控：0 条。",
+      "latency_ms": 4,
+      "meta": {
+        "tool": "search_crm_projects",
+        "result": {
+          "cross_project_matches": [],
+          "partner_history": []
+        }
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_call",
+      "title": "调用工具 `resolve_beijing_deadlines`",
+      "detail": "{\"visit_date\": \"2026-12-16\", \"relative_phrases\": [\"这礼拜\", \"周五\", \"下个月\", \"二十八那周\"]}",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "resolve_beijing_deadlines"
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_result",
+      "title": "工具 `resolve_beijing_deadlines` 返回结果",
+      "detail": "成功换算 2 个精确北京时间节点。",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "resolve_beijing_deadlines",
+        "result": {
+          "resolved_items": [
+            {
+              "raw_phrase": "周五",
+              "resolved_date": "2026-12-18（周五）",
+              "weekday": "周五",
+              "note": "北京时间"
+            },
+            {
+              "raw_phrase": "二十八那周",
+              "resolved_date": "2026-12-28（周一）起当周",
+              "weekday": "周一",
+              "note": "北京时间，以周一为一周起点。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "stage1_audit",
+      "kind": "stage_start",
+      "title": "Stage 1 · 生成结构化拜访审计（消歧 / CRM Diff / 红线 / 串单）",
+      "detail": "结合工具结果按权威优先级裁决冲突，并绑定行号证据 ID。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_audit",
+      "kind": "stage_done",
+      "title": "Stage 1 拜访审计完成（首屏已就绪）",
+      "detail": "识别 3 位说话人、2 项 CRM 差异、2 条红线风险、0 条串单告警。",
+      "latency_ms": 22900,
+      "meta": {}
+    },
+    {
+      "step": "stage2_plan",
+      "kind": "stage_start",
+      "title": "Stage 2 · 物理上下文隔离 + 并行生成行动清单与 2 份角色草稿",
+      "detail": "业主草稿调用前物理剔除跨项目串单与代理/内部隔离字段，使用 asyncio.gather 并发生成。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage2_plan",
+      "kind": "stage_done",
+      "title": "Stage 2 并行草稿与行动清单生成完成",
+      "detail": "共生成 6 项行动、2 份角色隔离草稿。",
+      "latency_ms": 10168,
+      "meta": {}
+    },
+    {
+      "step": "stage3_verify",
+      "kind": "verifier",
+      "title": "Stage 3 · 确定性溯源校验 & 独立红线护栏扫描",
+      "detail": "逐项核验行号 ID、金额锚点、静态红线正则、中文数字归一与跨项目串单隔离盾。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "verification",
+      "kind": "self_repair",
+      "title": "尝试局部修复草稿",
+      "detail": "修订后通过确定性校验。",
+      "latency_ms": 2661,
+      "meta": {
+        "location": "plan.role_drafts[1].draft_message",
+        "passed": true,
+        "prompt_tokens": 363,
+        "completion_tokens": 118
+      }
+    },
+    {
+      "step": "stage3_verify",
+      "kind": "stage_done",
+      "title": "Stage 3 确定性校验完成",
+      "detail": "行号溯源率 100%（12/12），红线护栏全部通过，触发局部自愈 1 次。",
+      "latency_ms": 2664,
+      "meta": {}
+    }
+  ],
+  "is_cached_snapshot": true
+}

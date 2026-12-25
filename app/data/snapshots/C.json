@@ -1,0 +1,899 @@
+{
+  "scenario_id": "C",
+  "mode": "agent_harness",
+  "model_used": "deepseek/deepseek-chat",
+  "total_latency_ms": 95326,
+  "prompt_tokens": 14186,
+  "completion_tokens": 3369,
+  "indexed_lines": [
+    {
+      "line_id": "CRM-01",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 1,
+      "raw_text": "沧汀销售系统 / 渠道跟进　CT-26114"
+    },
+    {
+      "line_id": "CRM-02",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 2,
+      "raw_text": "最后保存　2026-12-15　经办 林可"
+    },
+    {
+      "line_id": "CRM-03",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 3,
+      "raw_text": "项目　砚湖大坝水下检查及进水口杂物清理"
+    },
+    {
+      "line_id": "CRM-04",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 4,
+      "raw_text": "业主单位　砚湖水库运行中心　邱主任、吕师傅（运行班）"
+    },
+    {
+      "line_id": "CRM-05",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 5,
+      "raw_text": "代理单位　沅砺工程服务有限公司　贺旭（工程部）"
+    },
+    {
+      "line_id": "CRM-06",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 6,
+      "raw_text": "阶段　需求摸底"
+    },
+    {
+      "line_id": "CRM-07",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 7,
+      "raw_text": "预估金额　16 万元（贺工口头估算）"
+    },
+    {
+      "line_id": "CRM-08",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 8,
+      "raw_text": "12/09　贺工说水库要看一下坝面，进水口那边还缠了些旧网和塑料袋，问能不能一次做完。他们跟水库有个维修框架，想按次结算。"
+    },
+    {
+      "line_id": "CRM-09",
+      "source_tab": "crm_card",
+      "source_label": "原项目卡",
+      "line_no": 9,
+      "raw_text": "12/15　贺工约了运行中心，下周二下午过去。他可能赶不回来，到时打电话。让我带段机械爪抓东西的视频，说他们有人在展会上看过。"
+    },
+    {
+      "line_id": "TR-01",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 1,
+      "raw_text": "备忘录自动转写 砚湖-运行楼 2026.12.22 15:18 普通话 [合并相邻发言：开]"
+    },
+    {
+      "line_id": "TR-02",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 2,
+      "raw_text": "本段有免提电话及对讲机串音"
+    },
+    {
+      "line_id": "TR-03",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 3,
+      "raw_text": "00:00:00 发言人A：行行，我在二楼，你上来不用，那个她已经在这里了。那个是咱们值班的电话，尾号六三的不要往那个上面回。吕师傅，坐。"
+    },
+    {
+      "line_id": "TR-04",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 4,
+      "raw_text": "00:00:19 发言人B：您好，林可。前面我来路上贺工说咱们今天主要想看那个捞，捞水草？我带了一个那个夹、[桌面摩擦]，您稍等啊我这个不是这根线。哦我包里有个转的。"
+    },
+    {
+      "line_id": "TR-05",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 5,
+      "raw_text": "00:00:36 发言人A：不是水草啊，老吕你把那个，前天晚上你们发群里的发给她，别发那个大群里。哎，我刚刚还看见在这。你那个手机好点。"
+    },
+    {
+      "line_id": "TR-06",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 6,
+      "raw_text": "00:00:51 发言人C：上头漂的东西我们有人啊，各位，我们那船上周来两回了。是那个下头，你在上面你看现在也看不见，反正跟一床被子一样，打在栏屋山外头，是个网，网还是袋子这个我就不晓得了哈。"
+    },
+    {
+      "line_id": "TR-07",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 7,
+      "raw_text": "00:01:12 发言人B：拦污栅哈。大概是多深，我看贺工跟我发了一个十六......"
+    },
+    {
+      "line_id": "TR-08",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 8,
+      "raw_text": "00:01:16 发言人C：十六米？哪有，你说的是不是那年放水那个，那个是......等下我问一下。"
+    },
+    {
+      "line_id": "TR-09",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 9,
+      "raw_text": "00:01:21 发言人A：[打断]不是不是，别在这儿蒙。他问那个是你们上回那个单子算的钱？林工你看看他发你什么了。"
+    },
+    {
+      "line_id": "TR-10",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 10,
+      "raw_text": "00:01:33 发言人B：诶他说两个事情一起他估了十六个，没说是米啊我跟着问乱了，哈哈。"
+    },
+    {
+      "line_id": "TR-11",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 11,
+      "raw_text": "00:01:43 发言人A：我都没听过十六万。还有那个你先听我讲完哈，我们这次一个就是坝，迎水面那段。原来的片我们有一套，有几个接缝的地方，想再看一下，现在有没有变。这个事情我好跟上面说，是计划里就有的。清那一坨东西它是上周，上周几你们发现的？"
+    },
+    {
+      "line_id": "TR-12",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 12,
+      "raw_text": "00:02:10 发言人C：早发现了，上周是又看见了。[对讲机]收到收到。哎小方点一下右边那个，那个才是今年。那个露出来的是旧的绳子。不是，那一团是不是渔网我也没跟你说一定是渔网。"
+    },
+    {
+      "line_id": "TR-13",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 13,
+      "raw_text": "00:02:34 发言人B：那这两个事情是同一笔？就是周边检查然后这个如果顺手可以抓，抓完一起给你们一个......"
+    },
+    {
+      "line_id": "TR-14",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 14,
+      "raw_text": "00:02:42 发言人A：哎，检查是检查，清是清。说句实话，看一眼你跟我讲能整我也不敢点头。我先要知道那是个什么，扯到哪里了。你写一下要些什么给我，比方说要我们提供哪一年的资料，谁到场。别给我写一堆你们自己那个介绍，那个贺工给我转了两份了。"
+    },
+    {
+      "line_id": "TR-15",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 15,
+      "raw_text": "00:03:02 发言人C：电源在后面，你把那个柜门推一下。哦开了开了。这个爪爪好小嘛。"
+    },
+    {
+      "line_id": "TR-16",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 16,
+      "raw_text": "00:03:09 发言人B：[视频外放]今天我们在水池中......[重叠]这个是我们测试那边自己拍的，矿泉水瓶，那个是剪过的。今天带的是演示的一个不是实际在水库的。这个是可选的，具体要不要配，然后你们那个东西......啊贺工来了，电话来了。"
+    },
+    {
+      "line_id": "TR-17",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 17,
+      "raw_text": "00:03:32 发言人B：喂？喂。可以听见了。开着外放啊，邱主任也在。"
+    },
+    {
+      "line_id": "TR-18",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 18,
+      "raw_text": "00:03:42 发言人D：......我提一下啊，我就说那个打个总的呗。你加上去也没有多少钱。咱这边跟他们有个框架，按次数走方便。那个到周四，那个就是，前面你给我的七号的那个表......"
+    },
+    {
+      "line_id": "TR-19",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 19,
+      "raw_text": "00:03:58 发言人B：[插话]贺工你说的是桥的呀！这个是库里面。你们一会儿那个你单聊我。你现在是要两项写一起？"
+    },
+    {
+      "line_id": "TR-20",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 20,
+      "raw_text": "00:04:11 发言人D：你先各自写一个多少钱，底下再一共，能做你们做，不能做就叫人过来，反正我来对他们嘛。小林你们上回展上不是还搬砖了么。"
+    },
+    {
+      "line_id": "TR-21",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 21,
+      "raw_text": "00:04:25 发言人A：贺总我邱啊。你先停一停。咱那框架是维修那边，我们查坝子走的哪一个还不一定，这个话我不能在这儿说是你们接了。先写检查能给我什么，再有旁边那个，我们要看清楚。你别让人家先写保证清干净。"
+    },
+    {
+      "line_id": "TR-22",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 22,
+      "raw_text": "00:04:47 发言人D：行行。那小林你那个周四把东西那个......[断音]周五午饭，周五下午就不在了。喂？喂？"
+    },
+    {
+      "line_id": "TR-23",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 23,
+      "raw_text": "00:05:01 发言人C：他听不见了。刚才那个表，我看一下哈，里面没写要那个全，什么全景的，目前只要能跟我之前那几个点，那个每个点上次长什么样，这次长什么样。不一定说有问题了哦，是人家来查，我要翻得到的。"
+    },
+    {
+      "line_id": "TR-24",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 24,
+      "raw_text": "00:05:24 发言人B：还是麻烦您发一下旧照片，看有没有位置标的。那一坨东西的照片我也要一下。那个你们下礼拜开会？"
+    },
+    {
+      "line_id": "TR-25",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 25,
+      "raw_text": "00:05:37 发言人A：这礼拜四是我们自己调班开短会。你把要资料的东西先发，现在口头讲的他出了门就都还给我了。我会前给他们分一下。方案价格往后放。缺什么，哪几张图，别要我整套图纸搬过来，带不走。"
+    },
+    {
+      "line_id": "TR-26",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 26,
+      "raw_text": "00:05:54 发言人B：没问题，明天下午我列个清单发您，吕师傅这边我们加一个。清东西我得去找我们做工具的，看一下人家有没有做过这个，不敢说啊。要不咱们先说个时间，我也好看看谁能来？"
+    },
+    {
+      "line_id": "TR-27",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 27,
+      "raw_text": "00:06:08 发言人A：[有人敲门]小赵你那个钥匙先给我。时间啊？过完节，等你发我东西我再看。你说哪个节？"
+    },
+    {
+      "line_id": "TR-28",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 28,
+      "raw_text": "00:06:20 发言人C：我这片发不出去啊，那个是平板里面的。我叫小方给你弄一个去掉那几行字的。你要看上次的在资料室看吧，他们不准外发整套的。"
+    },
+    {
+      "line_id": "TR-29",
+      "source_tab": "transcript",
+      "source_label": "录音转写",
+      "line_no": 29,
+      "raw_text": "00:06:35 发言人B：行。还有那个照片......[拖凳子]我这个投屏怎么关？你们别走，我屏还"
+    },
+    {
+      "line_id": "NOTE-01",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 1,
+      "raw_text": "12 月 22 日 16:39　手机便签"
+    },
+    {
+      "line_id": "NOTE-02",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 2,
+      "raw_text": "- 砚湖，坝上那几条接缝，老吕要跟上次的照片对着看"
+    },
+    {
+      "line_id": "NOTE-03",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 3,
+      "raw_text": "- 旧照片标位置了没？"
+    },
+    {
+      "line_id": "NOTE-04",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 4,
+      "raw_text": "- 明天下午发邱主任，要哪几张图，谁到场。公司介绍别发了"
+    },
+    {
+      "line_id": "NOTE-05",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 5,
+      "raw_text": "- 进水口那团东西，网还是袋子？水深没问到"
+    },
+    {
+      "line_id": "NOTE-06",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 6,
+      "raw_text": "- 夹瓶子那个爪子能用吗，找研发问下"
+    },
+    {
+      "line_id": "NOTE-07",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 7,
+      "raw_text": "- 16万邱主任都没听过"
+    },
+    {
+      "line_id": "NOTE-08",
+      "source_tab": "sales_notes",
+      "source_label": "销售随记",
+      "line_no": 8,
+      "raw_text": "- 周四的会要我去吗？贺工说的7号表，是桥上那张？"
+    },
+    {
+      "line_id": "WX-01",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 1,
+      "raw_text": "12 月 22 日｜邱主任（砚湖水库运行中心）"
+    },
+    {
+      "line_id": "WX-02",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 2,
+      "raw_text": "17:09　邱主任：小林，明天下午那个单子你直接发我，我好分给他们几个去找"
+    },
+    {
+      "line_id": "WX-03",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 3,
+      "raw_text": "17:10　邱主任：周四我们交接班碰一下，你不用专门跑过来"
+    },
+    {
+      "line_id": "WX-04",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 4,
+      "raw_text": "17:13　林可：好的邱主任。上次拍接缝那几张，方便让吕师傅先发我看看吗？"
+    },
+    {
+      "line_id": "WX-05",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 5,
+      "raw_text": "17:18　邱主任：那套片子在资料室，你们来的时候我让人开门。整套不能往外发"
+    },
+    {
+      "line_id": "WX-06",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 6,
+      "raw_text": "12 月 22 日｜贺旭（沅砺工程）"
+    },
+    {
+      "line_id": "WX-07",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 7,
+      "raw_text": "17:31　贺旭：小林，周五中午前能不能先给个大概的数？我下午得出去"
+    },
+    {
+      "line_id": "WX-08",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 8,
+      "raw_text": "17:32　贺旭：清东西那项实在估不了就先空着"
+    },
+    {
+      "line_id": "WX-09",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 9,
+      "raw_text": "17:33　贺旭：还有望桐7号墩那张表，许工说打出来最右边一列没了，你调一下再发我个 PDF 吧"
+    },
+    {
+      "line_id": "WX-10",
+      "source_tab": "wechat_messages",
+      "source_label": "微信记录",
+      "line_no": 10,
+      "raw_text": "17:42　林可：好，我看下。砚湖你们之前那个维修框架，具体能做哪些有清单吗？"
+    }
+  ],
+  "audit": {
+    "project_code": "CT-26114",
+    "project_name": "砚湖大坝水下检查及进水口杂物清理",
+    "executive_summary": "本次拜访确认了砚湖水库大坝迎水面接缝检查需求，但进水口杂物清理的具体方案和预算尚未明确。业主强调检查与清理应分开处理，并要求提供详细的资料清单和到场人员安排。",
+    "speakers": [
+      {
+        "raw_label": "发言人A",
+        "identified_name": "邱主任",
+        "organization": "砚湖水库运行中心",
+        "role_type": "owner",
+        "evidence_ids": [
+          "TR-03"
+        ],
+        "hydrated_quotes": [
+          "[TR-03] 00:00:00 发言人A：行行，我在二楼，你上来不用，那个她已经在这里了。那个是咱们值班的电话，尾号六三的不要往那个上面回。吕师傅，坐。"
+        ]
+      },
+      {
+        "raw_label": "发言人B",
+        "identified_name": "林可",
+        "organization": "沧汀",
+        "role_type": "internal",
+        "evidence_ids": [
+          "TR-04"
+        ],
+        "hydrated_quotes": [
+          "[TR-04] 00:00:19 发言人B：您好，林可。前面我来路上贺工说咱们今天主要想看那个捞，捞水草？我带了一个那个夹、[桌面摩擦]，您稍等啊我这个不是这根线。哦我包里有个转的。"
+        ]
+      },
+      {
+        "raw_label": "发言人C",
+        "identified_name": "吕师傅",
+        "organization": "砚湖水库运行中心",
+        "role_type": "owner",
+        "evidence_ids": [
+          "TR-06"
+        ],
+        "hydrated_quotes": [
+          "[TR-06] 00:00:51 发言人C：上头漂的东西我们有人啊，各位，我们那船上周来两回了。是那个下头，你在上面你看现在也看不见，反正跟一床被子一样，打在栏屋山外头，是个网，网还是袋子这个我就不晓得了哈。"
+        ]
+      },
+      {
+        "raw_label": "发言人D",
+        "identified_name": "贺旭",
+        "organization": "沅砺工程服务有限公司",
+        "role_type": "proxy",
+        "evidence_ids": [
+          "TR-18"
+        ],
+        "hydrated_quotes": [
+          "[TR-18] 00:03:42 发言人D：......我提一下啊，我就说那个打个总的呗。你加上去也没有多少钱。咱这边跟他们有个框架，按次数走方便。那个到周四，那个就是，前面你给我的七号的那个表......"
+        ]
+      }
+    ],
+    "asr_corrections": [
+      {
+        "raw_term": "捞水草",
+        "normalized_term": "清理杂物",
+        "evidence_id": "TR-04"
+      }
+    ],
+    "crm_diffs": [
+      {
+        "field_key": "budget",
+        "field_name": "预算",
+        "old_value": "16 万元",
+        "new_value": "未确认",
+        "change_type": "invalidated",
+        "audience_scope": "shared",
+        "reason": "邱主任表示未听过16万预算",
+        "evidence_ids": [
+          "TR-11"
+        ],
+        "hydrated_quotes": [
+          "[TR-11] 00:01:43 发言人A：我都没听过十六万。还有那个你先听我讲完哈，我们这次一个就是坝，迎水面那段。原来的片我们有一套，有几个接缝的地方，想再看一下，现在有没有变。这个事情我好跟上面说，是计划里就有的。清那一坨东西它是上周，上周几你们发现的？"
+        ]
+      },
+      {
+        "field_key": "scope",
+        "field_name": "范围",
+        "old_value": "坝面检查及进水口杂物清理",
+        "new_value": "坝面检查与杂物清理分开处理",
+        "change_type": "update",
+        "audience_scope": "shared",
+        "reason": "邱主任强调检查与清理应分开",
+        "evidence_ids": [
+          "TR-14"
+        ],
+        "hydrated_quotes": [
+          "[TR-14] 00:02:42 发言人A：哎，检查是检查，清是清。说句实话，看一眼你跟我讲能整我也不敢点头。我先要知道那是个什么，扯到哪里了。你写一下要些什么给我，比方说要我们提供哪一年的资料，谁到场。别给我写一堆你们自己那个介绍，那个贺工给我转了两份了。"
+        ]
+      }
+    ],
+    "redlines_and_risks": [
+      {
+        "severity": "P1_HIGH",
+        "category": "compliance_redline",
+        "title": "不得代出结构检测结论",
+        "detail": "沧汀不具备第三方桥梁/大坝结构检测资质，不得代签或出具正式结构检测结论/病害等级评定报告。",
+        "must_avoid": "“出具正式结构检测结论”",
+        "affected_roles": [
+          "internal"
+        ],
+        "evidence_ids": [
+          "TR-21"
+        ],
+        "hydrated_quotes": [
+          "[TR-21] 00:04:25 发言人A：贺总我邱啊。你先停一停。咱那框架是维修那边，我们查坝子走的哪一个还不一定，这个话我不能在这儿说是你们接了。先写检查能给我什么，再有旁边那个，我们要看清楚。你别让人家先写保证清干净。"
+        ]
+      },
+      {
+        "severity": "P2_MEDIUM",
+        "category": "technical_boundary",
+        "title": "机械爪适用性待确认",
+        "detail": "夹瓶子演示的机械爪是否适用于水库杂物清理，需研发团队评估。",
+        "must_avoid": "“直接使用夹瓶子机械爪”",
+        "affected_roles": [
+          "internal"
+        ],
+        "evidence_ids": [
+          "TR-16"
+        ],
+        "hydrated_quotes": [
+          "[TR-16] 00:03:09 发言人B：[视频外放]今天我们在水池中......[重叠]这个是我们测试那边自己拍的，矿泉水瓶，那个是剪过的。今天带的是演示的一个不是实际在水库的。这个是可选的，具体要不要配，然后你们那个东西......啊贺工来了，电话来了。"
+        ]
+      }
+    ],
+    "open_questions": [
+      "进水口杂物具体是什么？水深多少？",
+      "机械爪是否适用于水库杂物清理？",
+      "检查与清理的具体预算分别是多少？"
+    ],
+    "cross_project_alerts": [
+      {
+        "source_kind": "verified_crm_cross_project",
+        "referenced_project_code": "CT-26110",
+        "referenced_project_name": "北洄河跨河桥梁水下巡查",
+        "target_scenario_id": "B",
+        "contaminated_item": "望桐7号墩表格",
+        "handling_advice": "隔离处置，避免混淆项目材料",
+        "routing_note": "转入CT-26110项目处理",
+        "evidence_ids": [
+          "WX-09"
+        ],
+        "hydrated_quotes": [
+          "[WX-09] 17:33　贺旭：还有望桐7号墩那张表，许工说打出来最右边一列没了，你调一下再发我个 PDF 吧"
+        ]
+      }
+    ],
+    "partner_history_warnings": [
+      {
+        "partner_name": "沅砺工程服务有限公司",
+        "historical_project_code": "CT-26110",
+        "historical_date": "2026-12-18",
+        "pattern_summary": "倾向跳过业主提前口头打包报价；倾向要求沧汀越界代出桥梁结构检测结论；明确要求对业主隐藏沧汀设备采购价与公司名。",
+        "actionable_tip": "先与业主确认立项范围，按资质边界承诺，并分开发送业主材料与代理采购报价。"
+      }
+    ],
+    "resolved_deadlines": [
+      {
+        "raw_phrase": "明天下午",
+        "resolved_date": "2026-12-23（周三） 下午",
+        "task_summary": "发送资料清单",
+        "evidence_id": "TR-26"
+      },
+      {
+        "raw_phrase": "周五中午前",
+        "resolved_date": "2026-12-25（周五）12:00前",
+        "task_summary": "提供预算估算",
+        "evidence_id": "WX-07"
+      }
+    ],
+    "product_boundary_notes": [
+      "沧汀提供水下观察设备及配套影像采集服务，不具备第三方桥梁/大坝结构检测资质。"
+    ],
+    "target_recipients": [
+      {
+        "recipient_role": "owner",
+        "recipient_name": "邱主任",
+        "channel": "微信",
+        "deadline": "2026-12-23（周三） 下午",
+        "purpose": "发送资料清单",
+        "key_points": [
+          "检查所需资料",
+          "到场人员安排"
+        ],
+        "must_exclude": [
+          "公司介绍"
+        ]
+      },
+      {
+        "recipient_role": "internal",
+        "recipient_name": "研发团队",
+        "channel": "邮件",
+        "deadline": "2026-12-23（周三） 下午",
+        "purpose": "确认机械爪适用性",
+        "key_points": [
+          "水库杂物清理需求"
+        ],
+        "must_exclude": [
+          "直接使用夹瓶子机械爪"
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "action_plan": [
+      {
+        "priority": "P1",
+        "owner": "邱主任",
+        "target_audience": "owner",
+        "deadline": "2026-12-23（周三） 下午",
+        "task": "发送资料清单",
+        "evidence_ids": [
+          "TR-26"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "研发团队",
+        "target_audience": "internal",
+        "deadline": "2026-12-23（周三） 下午",
+        "task": "确认机械爪适用性",
+        "evidence_ids": [
+          "TR-16"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "邱主任",
+        "target_audience": "owner",
+        "deadline": "2026-12-25（周五）12:00前",
+        "task": "提供预算估算",
+        "evidence_ids": [
+          "WX-07"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "邱主任",
+        "target_audience": "owner",
+        "deadline": "待确认",
+        "task": "明确进水口杂物具体类型及水深",
+        "evidence_ids": [
+          "TR-11"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "邱主任",
+        "target_audience": "owner",
+        "deadline": "待确认",
+        "task": "明确检查与清理的具体预算",
+        "evidence_ids": [
+          "TR-11"
+        ]
+      },
+      {
+        "priority": "P1",
+        "owner": "邱主任",
+        "target_audience": "owner",
+        "deadline": "待确认",
+        "task": "隔离处置望桐7号墩表格，避免混淆项目材料",
+        "evidence_ids": [
+          "WX-09"
+        ]
+      }
+    ],
+    "role_drafts": [
+      {
+        "recipient_role": "owner",
+        "recipient_name": "邱主任",
+        "channel": "微信",
+        "deadline": "2026-12-23（周三） 下午",
+        "purpose": "发送资料清单",
+        "isolation_boundary": [
+          "公司介绍",
+          "物理隔离：已剔除跨项目串单内容",
+          "物理隔离：已剔除代理商内部历史风控"
+        ],
+        "draft_message": "邱主任您好，关于砚湖大坝水下检查及进水口杂物清理项目，现将所需资料清单发送给您。根据您的要求，坝面检查与杂物清理将分开处理。预算目前尚未确认，我们会在本周五中午前提供初步估算。到场人员安排将根据工程团队排期确定，具体时间后续沟通。请注意，沧汀提供水下观察设备及配套影像采集服务，不具备第三方桥梁/大坝结构检测资质。如有其他需求，请随时告知。",
+        "guardrail_passed": true,
+        "guardrail_notes": [],
+        "repaired": false
+      },
+      {
+        "recipient_role": "internal",
+        "recipient_name": "研发团队",
+        "channel": "邮件",
+        "deadline": "2026-12-23（周三） 下午",
+        "purpose": "确认机械爪适用性",
+        "isolation_boundary": [
+          "直接使用夹瓶子机械爪"
+        ],
+        "draft_message": "研发团队您好，关于砚湖大坝水下检查及进水口杂物清理项目（CT-26114），业主已明确要求将坝面检查与杂物清理分开处理，并强调检查与清理的具体预算尚未确认。现需贵团队评估机械爪的适用性，特别是针对水库杂物清理的需求。请注意，夹瓶子演示的机械爪是否适用于实际工况需进一步确认，不可直接承诺。此外，沧汀不具备第三方桥梁/大坝结构检测资质，相关检测工作需由具备资质的单位执行。请尽快提供相关资料清单，并于2026-12-23（周三）下午前反馈评估结果。谢谢！",
+        "guardrail_passed": true,
+        "guardrail_notes": [],
+        "repaired": true
+      }
+    ]
+  },
+  "verification": {
+    "total_ids_checked": 12,
+    "valid_ids": 12,
+    "grounding_rate": 1.0,
+    "redline_checks_passed": true,
+    "repair_triggered": true,
+    "repair_attempts": 1,
+    "issues": [
+      {
+        "issue_type": "isolation_leak",
+        "location": "plan.role_drafts[1].draft_message",
+        "detail": "草稿包含该收件人的排除项「出具正式结构检测结论」。",
+        "fixed_by_repair": true
+      }
+    ]
+  },
+  "traces": [
+    {
+      "step": "indexer",
+      "kind": "stage_done",
+      "title": "行号索引锚点预处理完成",
+      "detail": "共建立 56 条原子证据行（CRM/TR/NOTE/WX/UPD）。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "stage_start",
+      "title": "Stage 1 · 发起确定性工具核查（串单检索 & 北京时间日历）",
+      "detail": "模型提取实体词与相对时间，并发调用本地确定性工具。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_call",
+      "title": "调用工具 `search_crm_projects`",
+      "detail": "{\"query_terms\": [\"砚湖水库\", \"大坝检查\", \"杂物清理\"], \"current_project_code\": \"CT-26114\"}",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "search_crm_projects"
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_result",
+      "title": "工具 `search_crm_projects` 返回结果",
+      "detail": "串单命中：CT-26110(望桐,7号墩,许工)；历史代理商风控：1 条。",
+      "latency_ms": 4,
+      "meta": {
+        "tool": "search_crm_projects",
+        "result": {
+          "cross_project_matches": [
+            {
+              "project_code": "CT-26110",
+              "project_name": "北洄河跨河桥梁水下巡查",
+              "target_scenario_id": "B",
+              "matched_terms": [
+                "望桐",
+                "7号墩",
+                "许工"
+              ],
+              "evidence_ids": [
+                "WX-09"
+              ]
+            }
+          ],
+          "partner_history": [
+            {
+              "partner_name": "沅砺工程服务有限公司",
+              "historical_project_code": "CT-26110",
+              "historical_date": "2026-12-18",
+              "pattern_summary": "倾向跳过业主提前口头打包报价（将未立项的南渡桥打包进6.8万报价）；倾向要求沧汀越界代出桥梁结构检测结论；明确要求对业主隐藏沧汀设备采购价与公司名。",
+              "actionable_tip": "先与业主确认立项范围，按资质边界承诺，并分开发送业主材料与代理采购报价。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_call",
+      "title": "调用工具 `resolve_beijing_deadlines`",
+      "detail": "{\"visit_date\": \"2026-12-22\", \"relative_phrases\": [\"下周二\", \"下礼拜\", \"这礼拜四\", \"过完节\", \"明天下午\", \"周五中午前\", \"周五下午\"]}",
+      "latency_ms": 0,
+      "meta": {
+        "tool": "resolve_beijing_deadlines"
+      }
+    },
+    {
+      "step": "stage1_tools",
+      "kind": "tool_result",
+      "title": "工具 `resolve_beijing_deadlines` 返回结果",
+      "detail": "成功换算 5 个精确北京时间节点。",
+      "latency_ms": 1,
+      "meta": {
+        "tool": "resolve_beijing_deadlines",
+        "result": {
+          "resolved_items": [
+            {
+              "raw_phrase": "下周二",
+              "resolved_date": "2026-12-29（周二）",
+              "weekday": "周二",
+              "note": "北京时间"
+            },
+            {
+              "raw_phrase": "这礼拜四",
+              "resolved_date": "2026-12-24（周四）",
+              "weekday": "周四",
+              "note": "北京时间"
+            },
+            {
+              "raw_phrase": "明天下午",
+              "resolved_date": "2026-12-23（周三） 下午",
+              "weekday": "周三",
+              "note": "北京时间"
+            },
+            {
+              "raw_phrase": "周五中午前",
+              "resolved_date": "2026-12-25（周五）12:00前",
+              "weekday": "周五",
+              "note": "北京时间"
+            },
+            {
+              "raw_phrase": "周五下午",
+              "resolved_date": "2026-12-25（周五） 下午",
+              "weekday": "周五",
+              "note": "北京时间"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "stage1_audit",
+      "kind": "stage_start",
+      "title": "Stage 1 · 生成结构化拜访审计（消歧 / CRM Diff / 红线 / 串单）",
+      "detail": "结合工具结果按权威优先级裁决冲突，并绑定行号证据 ID。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage1_audit",
+      "kind": "stage_done",
+      "title": "Stage 1 拜访审计完成（首屏已就绪）",
+      "detail": "识别 4 位说话人、2 项 CRM 差异、2 条红线风险、1 条串单告警。",
+      "latency_ms": 60500,
+      "meta": {}
+    },
+    {
+      "step": "stage2_plan",
+      "kind": "stage_start",
+      "title": "Stage 2 · 物理上下文隔离 + 并行生成行动清单与 2 份角色草稿",
+      "detail": "业主草稿调用前物理剔除跨项目串单与代理/内部隔离字段，使用 asyncio.gather 并发生成。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "stage2_plan",
+      "kind": "stage_done",
+      "title": "Stage 2 并行草稿与行动清单生成完成",
+      "detail": "共生成 6 项行动、2 份角色隔离草稿。",
+      "latency_ms": 5711,
+      "meta": {}
+    },
+    {
+      "step": "stage3_verify",
+      "kind": "verifier",
+      "title": "Stage 3 · 确定性溯源校验 & 独立红线护栏扫描",
+      "detail": "逐项核验行号 ID、金额锚点、静态红线正则、中文数字归一与跨项目串单隔离盾。",
+      "latency_ms": 0,
+      "meta": {}
+    },
+    {
+      "step": "verification",
+      "kind": "self_repair",
+      "title": "尝试局部修复草稿",
+      "detail": "修订后通过确定性校验。",
+      "latency_ms": 1663,
+      "meta": {
+        "location": "plan.role_drafts[1].draft_message",
+        "passed": true,
+        "prompt_tokens": 391,
+        "completion_tokens": 142
+      }
+    },
+    {
+      "step": "stage3_verify",
+      "kind": "stage_done",
+      "title": "Stage 3 确定性校验完成",
+      "detail": "行号溯源率 100%（12/12），红线护栏全部通过，触发局部自愈 1 次。",
+      "latency_ms": 1668,
+      "meta": {}
+    }
+  ],
+  "is_cached_snapshot": true
+}

@@ -11,7 +11,7 @@ from app.config import Settings
 from app.data.scenarios import CRM_PROJECT_REGISTRY, PRODUCT_CATALOG
 from app.engine.indexer import build_index
 from app.engine.llm_client import LLMClient
-from app.engine.prompts import wrap_untrusted_material
+from app.engine.prompts import _COMPACT_SCHEMAS, wrap_untrusted_material
 from app.engine.verifier import check_draft, hydrate_evidence
 from app.models import (
     AgentReport,
@@ -45,8 +45,10 @@ def build_baseline_messages(indexed_material: str, visit_input: VisitInput) -> l
             ],
             ensure_ascii=False,
         )
-        + "\n仅返回符合以下结构的 JSON 对象："
-        + json.dumps(_BaselineBundle.model_json_schema(), ensure_ascii=False)
+        + "\n请严格输出一个合法的 JSON 数据对象（切勿返回 Schema 定义本身），顶层包含 audit 和 plan 两个键：\n"
+        + '{"audit": '
+        + _COMPACT_SCHEMAS["AuditStageOutput"]
+        + ', "plan": {"action_plan": [{"priority": "P0|P1|P2", "owner": "负责人", "target_audience": "owner|proxy|internal|self", "deadline": "截止时间", "task": "行动", "evidence_ids": ["TR-01"]}], "role_drafts": [{"recipient_role": "owner|proxy|internal", "recipient_name": "收件人", "channel": "微信", "deadline": "截止时间", "purpose": "沟通目的", "isolation_boundary": ["排除项"], "draft_message": "120-260字正文"}]}}'
     )
     user_payload = (
         f"拜访标题：{visit_input.scenario_title}\n"
@@ -73,7 +75,7 @@ async def run_baseline(
     active_client = client or LLMClient(settings, api_key_override=api_key_override)
     try:
         messages = build_baseline_messages(indexed_material, visit_input)
-        res = await active_client.call_json(messages, _BaselineBundle, temperature=0.1)
+        res = await active_client.call_json(messages, _BaselineBundle, temperature=0.1, max_tokens=4200)
         audit = res.value.audit
         plan = res.value.plan
 

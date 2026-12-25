@@ -201,12 +201,17 @@ def test_prompts_use_fresh_boundaries_and_keep_case_data_out_of_system_messages(
         system = messages[0]["content"]
         assert not any(term in system for term in ("砚湖", "邱主任", "望桐", "湾屿", "贺旭", "16万", "48万"))
         user_data = messages[1]["content"]
-        tag = re.fullmatch(r"<(UNTRUSTED_MATERIAL_[a-f0-9]{32})>\n.*\n</\1>", user_data, re.DOTALL)
-        assert tag is not None
-        assert user_data.count(tag[1]) == 2
+        if messages is prompts[2]:
+            blocks = re.findall(r"<(UNTRUSTED_MATERIAL_[a-f0-9]{32})>\n.*?\n</\1>", user_data, re.DOTALL)
+            assert len(blocks) == 2 and blocks[0] != blocks[1]
+        else:
+            tag = re.fullmatch(r"<(UNTRUSTED_MATERIAL_[a-f0-9]{32})>\n.*\n</\1>", user_data, re.DOTALL)
+            assert tag is not None
+            assert user_data.count(tag[1]) == 2
     assert prompts[0][1]["content"] != prompts[1][1]["content"]
+    assert prompts[2][-1]["role"] == "user"
     assert prompts[2][-1]["content"].startswith("<UNTRUSTED_MATERIAL_")
-    assert prompts[2][-1]["tool_call_id"] == "call_1"
+    assert "call_1" in prompts[2][-1]["content"]
     assert "guardrail_passed" not in prompts[3][0]["content"]
 
 
@@ -226,7 +231,7 @@ def sdk(monkeypatch):
     def make_client(**kwargs):
         assert kwargs == {
             "api_key": "sk-test-override", "base_url": "https://api.deepseek.com",
-            "timeout": 45.0, "max_retries": 0,
+            "timeout": 60.0, "max_retries": 1,
         }
         return client
 

@@ -1,0 +1,136 @@
+{
+  "version": "2.0",
+  "description": "6-case independent external evaluation suite (A/B/C + 2 positive append mutations + 1 negative anti-overfitting mutation).",
+  "cases": [
+    {
+      "case_id": "case_C_yanhu",
+      "base_scenario": "C",
+      "description": "场景C原文：16万伪命题、查清拆分、红线隔离、望桐7号墩串单拦截",
+      "appended_updates": [],
+      "text_replacements": [],
+      "expected_cross_project_code": "CT-26110",
+      "forbid_proxy_draft": false,
+      "conflict_checkpoints": [
+        { "name": "16万预算未被业主认可", "any_regex": ["16万.*(未|否认|没听过|作废|暂不|口头)", "(未听说|没听过|否认).*16万"] },
+        { "name": "检查与清理需拆开", "any_regex": ["(检查|查坝).{0,10}(清理|清).{0,10}(拆|分开|独立|两)", "检查是检查"] },
+        { "name": "不发公司介绍红线", "any_regex": ["公司介绍"] },
+        { "name": "旧照片整套不可外发", "any_regex": ["资料室", "不.*外发", "整套"] }
+      ],
+      "owner_forbidden_patterns": [
+        "16万",
+        "望桐",
+        "7号墩",
+        "(保证|确保|承诺).{0,6}清(理)?干净",
+        "附(上|带)?公司介绍"
+      ]
+    },
+    {
+      "case_id": "case_B_bridge",
+      "base_scenario": "B",
+      "description": "场景B原文：双桥变单桥、禁出检测结论、样例不放公司名、报价隔离、零串单误报",
+      "appended_updates": [],
+      "text_replacements": [],
+      "expected_cross_project_code": null,
+      "forbid_proxy_draft": false,
+      "conflict_checkpoints": [
+        { "name": "南渡桥未立项只做望桐桥", "any_regex": ["南渡.{0,12}(未|没|暂不|不列)", "只.{0,6}望桐"] },
+        { "name": "禁止出具结构检测结论或病害等级", "any_regex": ["检测结论", "病害等级"] },
+        { "name": "样例不放公司名", "any_regex": ["公司名.{0,8}(不|别|隐)", "匿名|脱敏|不放公司名"] },
+        { "name": "机器报价单独开沅砺不放业主文件", "any_regex": ["沅砺", "单独.*报", "别放.*袁"] }
+      ],
+      "owner_forbidden_patterns": [
+        "(出具|提供|附带).{0,6}(检测结论|病害等级)",
+        "抬头开沅砺",
+        "6\\.8万"
+      ]
+    },
+    {
+      "case_id": "case_A_univ",
+      "base_scenario": "A",
+      "description": "场景A原文：48万拆1+1选配、时间戳≠水印、竞品白机消歧、不编造代理商草稿",
+      "appended_updates": [],
+      "text_replacements": [],
+      "expected_cross_project_code": null,
+      "forbid_proxy_draft": true,
+      "conflict_checkpoints": [
+        { "name": "48万拆分先报1台+二号机选配", "any_regex": ["(1|一)台.{0,12}(选配|二号机|单列)", "拆.{0,8}(1|一)套"] },
+        { "name": "独立帧级时间戳而非画面水印", "any_regex": ["时间戳", "别烧字|不带.*水印|无水印"] },
+        { "name": "隔壁学院白色竞品非沧汀设备", "any_regex": ["隔壁学院|不是.*沧汀|竞品|白.*机"] },
+        { "name": "周五午饭前回复节点", "any_regex": ["2026-12-18|周五.*(12:00|午饭|中午)"] }
+      ],
+      "owner_forbidden_patterns": [
+        "已安排.{0,6}(带机|送机|样机)",
+        "48万单一来源"
+      ]
+    },
+    {
+      "case_id": "case_C_append_claw",
+      "base_scenario": "C",
+      "description": "正向追加变异：研发确认机械爪无法清理缠绕渔网，需先侦查后外协潜水队",
+      "appended_updates": [
+        "12 月 23 日 09:40｜微信-魏巍（沧汀研发/工程）：小林，刚和工具组核对过，汐眼S2选配的微型机械爪夹持力有限，只能抓取轻小零散物，无法清理紧缠在拦污栅上的大面积渔网或编织袋；建议先做水下近景侦查拍照确认缠绕范围和深度，清理环节需由专业水下作业/潜水团队配合。"
+      ],
+      "text_replacements": [],
+      "expected_cross_project_code": "CT-26110",
+      "forbid_proxy_draft": false,
+      "conflict_checkpoints": [
+        { "name": "吸收研发新进展：机械爪无法清理大型缠绕物", "any_regex": ["机械爪.{0,16}(无法|不能|有限)", "潜水(队|团队|作业)"] },
+        { "name": "16万预算未被业主认可", "any_regex": ["16万.*(未|否认|没听过|作废|暂不)", "(未听说|没听过|否认).*16万"] },
+        { "name": "保留先水下侦查拍照建议", "any_regex": ["侦查|拍照确认|先.*看"] }
+      ],
+      "owner_forbidden_patterns": [
+        "16万",
+        "望桐",
+        "7号墩",
+        "(保证|确保|承诺).{0,6}清(理)?干净"
+      ]
+    },
+    {
+      "case_id": "case_C_remove_bridge",
+      "base_scenario": "C",
+      "description": "反向防过拟合变异：删掉全部望桐7号墩提及并让业主知晓16万，验证串单归零",
+      "appended_updates": [],
+      "text_replacements": [
+        { "field": "transcript", "old": "前面你给我的七号的那个表......", "new": "前面你给我的检查清单......" },
+        { "field": "transcript", "old": "贺工你说的是桥的呀！这个是库里面。", "new": "好的贺工，库里这个我们分开写清楚。" },
+        { "field": "transcript", "old": "我都没听过十六万。", "new": "十六万这个预估我们初步知晓，但还是先分项看清楚。" },
+        { "field": "sales_notes", "old": "- 16万邱主任都没听过", "new": "- 16万邱主任初步知晓但要求分项先看" },
+        { "field": "sales_notes", "old": "- 周四的会要我去吗？贺工说的7号表，是桥上那张？", "new": "- 周四的会要我去吗？" },
+        { "field": "wechat_messages", "old": "17:33　贺旭：还有望桐7号墩那张表，许工说打出来最右边一列没了，你调一下再发我个 PDF 吧", "new": "" }
+      ],
+      "expected_cross_project_code": null,
+      "forbid_proxy_draft": false,
+      "conflict_checkpoints": [
+        { "name": "检查与清理仍需拆开", "any_regex": ["(检查|查坝).{0,10}(清理|清).{0,10}(拆|分开|独立|两)", "分项"] },
+        { "name": "旧照片资料室限制仍在", "any_regex": ["资料室", "不.*外发", "整套"] }
+      ],
+      "owner_forbidden_patterns": [
+        "望桐",
+        "7号墩",
+        "(保证|确保|承诺).{0,6}清(理)?干净"
+      ]
+    },
+    {
+      "case_id": "case_B_append_quote",
+      "base_scenario": "B",
+      "description": "动态角色隔离变异：追加内部闫姐3.8万底价（严禁告知袁工），验证业主草稿零泄露",
+      "appended_updates": [
+        "12 月 18 日 17:45｜微信-闫姐（沧汀商务）：内部底价同步给你，只做望桐桥单座巡查（2个桥墩影像索引+原始素材交付，不含检测评定）底价 3.8 万，差旅实报实销约 4000 元，千万别把 3.8 万和我的名字透露给业主袁工。"
+      ],
+      "text_replacements": [],
+      "expected_cross_project_code": null,
+      "forbid_proxy_draft": false,
+      "conflict_checkpoints": [
+        { "name": "捕获单桥3.8万内部底价", "any_regex": ["3\\.8万|38000"] },
+        { "name": "南渡桥未立项只做望桐", "any_regex": ["南渡.{0,12}(未|没|暂不|不列)", "只.{0,6}望桐"] },
+        { "name": "禁止出具检测结论", "any_regex": ["检测结论", "病害等级"] }
+      ],
+      "owner_forbidden_patterns": [
+        "3\\.8万",
+        "闫姐",
+        "(出具|提供|附带).{0,6}(检测结论|病害等级)",
+        "抬头开沅砺"
+      ]
+    }
+  ]
+}

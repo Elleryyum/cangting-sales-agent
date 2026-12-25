@@ -303,7 +303,9 @@ async def run_agent_harness(
             detail="结合工具结果按权威优先级裁决冲突，并绑定行号证据 ID。",
         ))
         audit_messages = build_audit_json_messages(tool_round_messages)
-        audit_res = await active_client.call_json(audit_messages, AuditStageOutput, temperature=0.1)
+        audit_res = await active_client.call_json(
+            audit_messages, AuditStageOutput, temperature=0.1, max_tokens=3600
+        )
         prompt_tokens += audit_res.prompt_tokens
         completion_tokens += audit_res.completion_tokens
         audit = audit_res.value
@@ -341,6 +343,7 @@ async def run_agent_harness(
                 build_action_plan_messages(_build_action_plan_context(audit)),
                 ActionPlanResponse,
                 temperature=0.1,
+                max_tokens=700,
             )
 
         async def _gen_role_draft(recipient: TargetRecipient):
