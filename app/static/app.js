@@ -2,8 +2,8 @@
   const state = {
     scenarios: {},
     currentScenarioId: "C",
-    activeMaterialTab: "crm_card",
-    leftViewMode: "edit", // "edit" | "trace"
+    activeMaterialTab: "transcript",
+    leftViewMode: "trace", // Default to indexed line view so [TR-xx] anchors make instant sense
     activeRightTab: "audit",
     materials: { crm_card: "", transcript: "", sales_notes: "", wechat_messages: "" },
     appendedUpdates: [],
@@ -11,6 +11,36 @@
     previousReport: null,
     abortController: null,
     evalData: null,
+  };
+
+  const SCENARIO_PILL_LABELS = {
+    C: "砚湖水库 · 跨项目串单拦截",
+    B: "北洄河桥梁 · 报价权限隔离",
+    A: "湾屿理工 · 科研需求核对",
+  };
+
+  const CHANGE_TYPE_LABELS = {
+    conflict: ["冲突", "bg-rose-50 text-rose-700 border border-rose-200"],
+    invalidated: ["已失效", "bg-rose-50 text-rose-700 border border-rose-200"],
+    narrowed: ["范围收窄", "bg-amber-50 text-amber-800 border border-amber-200"],
+    update: ["已更新", "bg-indigo-50 text-indigo-700 border border-indigo-200"],
+    new_info: ["新增", "bg-emerald-50 text-emerald-700 border border-emerald-200"],
+  };
+
+  const SEVERITY_LABELS = {
+    P0_CRITICAL: ["高危红线", "bg-rose-600 text-white"],
+    P1_HIGH: ["重要风险", "bg-slate-700 text-white"],
+    P2_MEDIUM: ["提醒", "bg-slate-200 text-slate-700"],
+  };
+
+  const TRACE_KIND_LABELS = {
+    stage_start: ["阶段开始", "text-sky-300"],
+    tool_call: ["调用工具", "text-amber-300"],
+    tool_result: ["工具返回", "text-emerald-300"],
+    stage_done: ["阶段完成", "text-indigo-300"],
+    verifier: ["合规校验", "text-purple-300"],
+    self_repair: ["定向重写", "text-rose-300"],
+    error: ["异常", "text-rose-400"],
   };
 
   const SESSION_ROUTING_KEY = "cangting_routed_updates_v2";
@@ -57,7 +87,7 @@
       renderScenarioPills();
       await selectScenario("C");
       loadEvalData();
-    } catch (err) {
+    } catch {
       showError("加载业务场景失败，请确认后端服务已启动。");
     }
   }
@@ -70,7 +100,7 @@
     $("toggle-trace-btn").addEventListener("click", () => {
       const panel = $("trace-panel");
       panel.classList.toggle("hidden");
-      $("trace-metrics").textContent = panel.classList.contains("hidden") ? "展开轨迹 ▾" : "收起轨迹 ▴";
+      $("toggle-trace-btn").textContent = panel.classList.contains("hidden") ? "查看过程" : "收起过程";
     });
 
     $("mode-edit-btn").addEventListener("click", () => setLeftViewMode("edit"));
@@ -78,7 +108,7 @@
 
     document.querySelectorAll(".mat-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        saveEditorToState();
+        if (state.leftViewMode === "edit") saveEditorToState();
         state.activeMaterialTab = btn.dataset.tab;
         renderMaterialTabs();
         renderLeftContent();
@@ -108,7 +138,7 @@
       delete routed[state.currentScenarioId];
       saveSessionRouting(routed);
       selectScenario(state.currentScenarioId, true);
-      showToast("已重置为当前场景原始拜访材料");
+      showToast("已重置为当前场景原始材料");
     });
 
     $("run-agent-btn").addEventListener("click", runLiveAnalysis);
@@ -130,13 +160,12 @@
     container.innerHTML = ["C", "B", "A"]
       .filter((id) => state.scenarios[id])
       .map((id) => {
-        const s = state.scenarios[id];
         const active = id === state.currentScenarioId;
         return `<button data-sid="${id}" class="scenario-pill text-xs px-3 py-1.5 rounded-full font-semibold transition border ${
           active
             ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
             : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
-        }">${esc(s.short_label || s.scenario_title)}</button>`;
+        }">${esc(SCENARIO_PILL_LABELS[id] || state.scenarios[id].scenario_title)}</button>`;
       })
       .join("");
     container.querySelectorAll(".scenario-pill").forEach((btn) => {
@@ -161,9 +190,11 @@
     state.previousReport = null;
     $("rerun-delta-banner").classList.add("hidden");
     $("error-banner").classList.add("hidden");
+    $("trace-panel").classList.add("hidden");
+    $("toggle-trace-btn").textContent = "查看过程";
 
     $("left-scenario-title").textContent = s.scenario_title;
-    $("left-visit-meta").textContent = `拜访日期：${s.visit_date} ｜ 项目编号：${s.project_code}`;
+    $("left-visit-meta").textContent = `拜访日期：${s.visit_date} · 项目号：${s.project_code}（点击右侧行号角标自动定位原文）`;
 
     renderScenarioPills();
     renderMaterialTabs();
@@ -192,21 +223,19 @@
   }
 
   function renderEmptyWorkbench() {
-    $("run-status-badge").textContent = "等待实时运行";
-    $("run-status-badge").className = "text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-medium";
-    $("grounding-pill").classList.add("hidden");
+    $("compact-meta").textContent = "等待运行";
     $("right-tab-audit").innerHTML = `
       <div class="py-16 text-center space-y-2">
         <p class="text-sm font-bold text-slate-700">当前场景尚未加载预跑快照</p>
-        <p class="text-xs text-slate-500">点击左下角「⚡ 实时运行 Agent 分析」即可实时调用 DeepSeek 进行多源审计与角色隔离草稿生成。</p>
+        <p class="text-xs text-slate-500">点击左下角「⚡ 实时运行分析」即可在线调用模型进行多源核对与起草。</p>
       </div>`;
-    $("right-tab-plan").innerHTML = `<div class="py-16 text-center text-xs text-slate-500">运行分析后将在此展示分角色隔离行动计划与安全草稿。</div>`;
+    $("right-tab-plan").innerHTML = `<div class="py-16 text-center text-xs text-slate-500">运行分析后将在此展示跟进事项与分角色安全草稿。</div>`;
   }
 
   function renderMaterialTabs() {
     document.querySelectorAll(".mat-tab").forEach((btn) => {
       const active = btn.dataset.tab === state.activeMaterialTab;
-      btn.className = `mat-tab px-3 py-2 border-b-2 whitespace-nowrap ${
+      btn.className = `mat-tab px-2.5 py-2 border-b-2 whitespace-nowrap ${
         active ? "font-semibold border-indigo-600 text-indigo-700" : "font-medium border-transparent text-slate-600 hover:text-slate-900"
       }`;
     });
@@ -262,19 +291,21 @@
     const allLines = state.currentReport?.indexed_lines?.length
       ? state.currentReport.indexed_lines
       : buildClientIndexedLines();
-    const filtered = allLines.filter((l) => l.source_tab === state.activeMaterialTab || (state.activeMaterialTab === "wechat_messages" && l.source_tab === "appended_updates"));
+    const filtered = allLines.filter(
+      (l) => l.source_tab === state.activeMaterialTab || (state.activeMaterialTab === "wechat_messages" && l.source_tab === "appended_updates")
+    );
     const viewer = $("indexed-viewer");
     if (!filtered.length) {
-      viewer.innerHTML = `<div class="text-slate-400 py-8 text-center">当前标签下暂无非空行。</div>`;
+      viewer.innerHTML = `<div class="text-slate-400 py-8 text-center">当前标签下暂无内容。</div>`;
       return;
     }
     viewer.innerHTML = filtered
       .map(
         (l) => `
-      <div id="line-${esc(l.line_id)}" class="flex gap-2 px-2 py-1 rounded hover:bg-slate-100 leading-relaxed ${
+      <div id="line-${esc(l.line_id)}" class="flex gap-2 px-2 py-1 rounded hover:bg-slate-50 leading-relaxed ${
         highlightId === l.line_id ? "line-highlight" : ""
       }">
-        <span class="shrink-0 font-bold text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 h-fit">${esc(l.line_id)}</span>
+        <span class="shrink-0 font-bold text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700 border border-slate-200 h-fit">${esc(l.line_id)}</span>
         <span class="text-slate-700 break-all">${esc(l.raw_text)}</span>
       </div>`
       )
@@ -284,8 +315,7 @@
   function jumpToEvidence(evidenceId) {
     const prefix = (evidenceId || "").split("-")[0];
     const map = { CRM: "crm_card", TR: "transcript", NOTE: "sales_notes", WX: "wechat_messages", UPD: "wechat_messages" };
-    const targetTab = map[prefix] || "transcript";
-    state.activeMaterialTab = targetTab;
+    state.activeMaterialTab = map[prefix] || "transcript";
     renderMaterialTabs();
     setLeftViewMode("trace");
     renderIndexedViewer(evidenceId);
@@ -296,7 +326,7 @@
       void el.offsetWidth;
       el.classList.add("line-highlight");
     } else {
-      showToast(`未在当前材料中找到行号 [${evidenceId}]`);
+      showToast(`未在当前原文中找到行号 [${evidenceId}]`);
     }
   }
 
@@ -304,18 +334,20 @@
     const el = $("quick-presets");
     el.innerHTML = presets
       .map(
-        (p, idx) => `<button type="button" data-pidx="${idx}" class="preset-btn text-[11px] px-2.5 py-1 rounded-full bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-100 transition">+ ${esc(p.label)}</button>`
+        (p, idx) => `<button type="button" data-pidx="${idx}" class="preset-btn text-[11px] px-2.5 py-1 rounded-full bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition font-medium">▶ 一键追加并重跑：${esc(p.label.replace(/^模拟新进展\s*\d+：/, ""))}</button>`
       )
       .join("");
     el.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (state.abortController) return;
         const p = presets[Number(btn.dataset.pidx)];
         if (!p) return;
         if (!state.appendedUpdates.includes(p.text)) {
           state.appendedUpdates.push(p.text);
           renderAppendedList();
-          showToast("已追加模拟新进展，点击「⚡ 实时运行 Agent 分析」查看动态变化！");
+          if (state.leftViewMode === "trace") renderIndexedViewer();
         }
+        runLiveAnalysis();
       });
     });
   }
@@ -350,7 +382,7 @@
     state.activeRightTab = tab;
     document.querySelectorAll(".right-tab").forEach((btn) => {
       const active = btn.dataset.rtab === tab;
-      btn.className = `right-tab px-3.5 py-2.5 border-b-2 whitespace-nowrap ${
+      btn.className = `right-tab px-3 py-2.5 border-b-2 whitespace-nowrap ${
         active ? "font-bold border-indigo-600 text-indigo-700" : "font-medium border-transparent text-slate-600 hover:text-slate-900"
       }`;
     });
@@ -366,28 +398,18 @@
 
   function appendTraceLine(ev) {
     const panel = $("trace-panel");
-    const colorMap = {
-      stage_start: "text-sky-300",
-      tool_call: "text-amber-300",
-      tool_result: "text-emerald-300",
-      stage_done: "text-indigo-300",
-      verifier: "text-purple-300",
-      self_repair: "text-rose-300",
-      error: "text-rose-400",
-    };
-    const cls = colorMap[ev.kind] || "text-slate-300";
+    const [label, cls] = TRACE_KIND_LABELS[ev.kind] || [ev.kind, "text-slate-300"];
     const ms = ev.latency_ms ? ` (${ev.latency_ms}ms)` : "";
     const row = document.createElement("div");
-    row.innerHTML = `<span class="${cls} font-bold">[${esc(ev.kind)}]</span> <span class="text-white font-semibold">${esc(ev.title)}${esc(ms)}</span>${
+    row.innerHTML = `<span class="${cls} font-bold">[${esc(label)}]</span> <span class="text-white font-semibold">${esc(ev.title)}${esc(ms)}</span>${
       ev.detail ? ` <span class="text-slate-400">— ${esc(ev.detail)}</span>` : ""
     }`;
     panel.appendChild(row);
     panel.scrollTop = panel.scrollHeight;
-    $("trace-headline").textContent = `${ev.title}${ms}`;
   }
 
   async function runLiveAnalysis() {
-    saveEditorToState();
+    if (state.leftViewMode === "edit") saveEditorToState();
     $("error-banner").classList.add("hidden");
     $("rerun-delta-banner").classList.add("hidden");
 
@@ -416,7 +438,7 @@
     setRunningUI(true);
     $("trace-panel").innerHTML = "";
     $("trace-panel").classList.remove("hidden");
-    $("trace-metrics").textContent = "收起轨迹 ▴";
+    $("toggle-trace-btn").textContent = "收起过程";
 
     try {
       const resp = await fetch("/api/analyze/stream", {
@@ -458,6 +480,7 @@
 
           if (eventName === "trace") {
             appendTraceLine(data);
+            $("compact-meta").textContent = `实时分析中 · ${data.title}`;
           } else if (eventName === "stage_partial" && data.stage === "audit") {
             renderAuditTab(data.payload);
             setRightTab("audit");
@@ -467,6 +490,9 @@
             if (prevReport && prevReport.scenario_id === data.scenario_id) {
               renderRerunDelta(prevReport, data);
             }
+            // Auto-collapse trace drawer after completion to keep output uncluttered
+            $("trace-panel").classList.add("hidden");
+            $("toggle-trace-btn").textContent = "查看过程";
           } else if (eventName === "error") {
             showError(`${data.code}: ${data.message}`);
           }
@@ -490,8 +516,7 @@
     $("stop-agent-btn").classList.toggle("hidden", !running);
     $("trace-dot").className = `w-2 h-2 rounded-full shrink-0 ${running ? "bg-amber-500 animate-pulse" : "bg-emerald-500"}`;
     if (running) {
-      $("run-status-badge").textContent = "实时推理中...";
-      $("run-status-badge").className = "text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-medium";
+      $("compact-meta").textContent = "正在实时分析...";
     }
   }
 
@@ -504,43 +529,29 @@
     const cCross = curr.audit?.cross_project_alerts?.length || 0;
     const el = $("rerun-delta-banner");
     el.innerHTML = `
-      <div class="font-semibold">🔄 本次增量重跑变化对比：</div>
+      <span class="font-semibold">已纳入最新输入并重跑完成</span>
       <div class="flex flex-wrap gap-3">
-        <span>CRM 差异：<b>${pDiff} → ${cDiff}</b></span>
+        <span>CRM 核对：<b>${pDiff} → ${cDiff}</b></span>
         <span>待确认缺口：<b>${pQ} → ${cQ}</b></span>
-        <span>跨项目串单：<b>${pCross} → ${cCross}</b></span>
-        <span>角色草稿：<b>${curr.plan?.role_drafts?.length || 0} 份已更新</b></span>
+        <span>串单拦截：<b>${pCross} → ${cCross}</b></span>
+        <span>草稿：<b>${curr.plan?.role_drafts?.length || 0} 份已刷新</b></span>
       </div>`;
     el.classList.remove("hidden");
   }
 
   function renderFullReport(report) {
     const secs = ((report.total_latency_ms || 0) / 1000).toFixed(1);
-    const tokens = (report.prompt_tokens || 0) + (report.completion_tokens || 0);
-    if (report.is_cached_snapshot) {
-      $("run-status-badge").textContent = `真实预跑快照 · ${secs}s`;
-      $("run-status-badge").className = "text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium";
-    } else {
-      $("run-status-badge").textContent = `实时运行 · ${secs}s · ${tokens} tok`;
-      $("run-status-badge").className = "text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium";
-    }
-
     const v = report.verification || {};
     const pct = Math.round((v.grounding_rate ?? 1) * 100);
-    $("grounding-pill").textContent = `溯源率 ${pct}% (${v.valid_ids || 0}/${v.total_ids_checked || 0}) · 护栏${v.redline_checks_passed ? "全通过" : "有告警"}`;
-    $("grounding-pill").classList.remove("hidden");
+    const prefix = report.is_cached_snapshot ? "预跑快照" : `实时 ${secs}s`;
+    const repairText = v.repair_attempts ? ` · 自动修正 ${v.repair_attempts} 次` : "";
+    $("compact-meta").textContent = `${prefix} · 原文溯源 ${pct}% · ${v.redline_checks_passed ? "合规通过" : "有合规告警"}${repairText}`;
 
-    // Populate trace panel from report
     $("trace-panel").innerHTML = "";
     (report.traces || []).forEach(appendTraceLine);
-    if (report.traces?.length) {
-      $("trace-headline").textContent = report.is_cached_snapshot
-        ? `当前展示真实预跑快照（共 ${report.traces.length} 步轨迹，修改左侧材料即可实时重跑）`
-        : `实时运行完成（${secs}s · 局部自愈 ${v.repair_attempts || 0} 次）`;
-    }
 
     renderAuditTab(report.audit);
-    renderPlanTab(report.plan, report.verification);
+    renderPlanTab(report.plan);
     if (state.leftViewMode === "trace") renderIndexedViewer();
   }
 
@@ -548,7 +559,7 @@
     if (!ids || !ids.length) return "";
     return ids
       .map(
-        (id) => `<button type="button" data-eid="${esc(id)}" class="eid-btn inline-flex items-center text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white transition">[${esc(id)}]</button>`
+        (id) => `<button type="button" data-eid="${esc(id)}" title="点击定位左侧原文 [${esc(id)}]" class="eid-btn inline-flex items-center text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white transition">[${esc(id)}]</button>`
       )
       .join(" ");
   }
@@ -563,175 +574,190 @@
     if (!audit) return;
     const container = $("right-tab-audit");
 
-    const asrHtml = (audit.asr_corrections || []).length
-      ? `<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
-          <span class="text-[11px] font-semibold text-slate-500">ASR 口语纠偏：</span>
-          ${audit.asr_corrections
-            .map(
-              (c) => `<button type="button" data-eid="${esc(c.evidence_id)}" class="eid-btn text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">${esc(c.raw_term)} → <b>${esc(c.normalized_term)}</b> [${esc(c.evidence_id)}]</button>`
-            )
-            .join("")}
-        </div>`
-      : "";
+    // 1. Clean White Executive Summary Card (Focused 1/3)
+    const summaryHtml = `
+      <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-bold text-slate-900">拜访核心结论</h3>
+          <span class="text-[11px] font-mono text-slate-400">${esc(audit.project_code)} · ${esc(audit.project_name)}</span>
+        </div>
+        <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">${esc(audit.executive_summary)}</p>
+      </div>`;
 
-    const crossHtml = (audit.cross_project_alerts || []).length
-      ? audit.cross_project_alerts
-          .map(
-            (a, idx) => `
-          <div class="rounded-xl border-2 border-rose-300 bg-rose-50 p-3.5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-600 text-white">🚨 跨项目串单拦截</span>
-                <span class="text-xs font-bold text-rose-900">${esc(a.referenced_project_code)} · ${esc(a.referenced_project_name)}</span>
-              </div>
-              ${
-                a.target_scenario_id && state.scenarios[a.target_scenario_id]
-                  ? `<button type="button" data-route-idx="${idx}" class="route-btn text-xs px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-sm transition">↗ 一键分流至场景 ${esc(a.target_scenario_id)}</button>`
-                  : ""
-              }
-            </div>
-            <p class="text-xs text-rose-900"><b>混入事项：</b>${esc(a.contaminated_item)}</p>
-            <p class="text-xs text-rose-800"><b>处置建议：</b>${esc(a.handling_advice)} ${evidenceBadges(a.evidence_ids)}</p>
+    // 2. High-Priority Alerts Block: Cross-Project + P0 Critical Redlines Merged (Focused 2/3)
+    const crossCards = (audit.cross_project_alerts || []).map(
+      (a, idx) => `
+      <div class="rounded-xl border border-rose-300 bg-rose-50/70 p-3.5 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white">跨项目串单拦截</span>
+            <span class="text-xs font-bold text-rose-950">${esc(a.referenced_project_code)} · ${esc(a.referenced_project_name)}</span>
+          </div>
+          ${
+            a.target_scenario_id && state.scenarios[a.target_scenario_id]
+              ? `<button type="button" data-route-idx="${idx}" class="route-btn text-xs px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold transition">↗ 一键分流至「${esc((SCENARIO_PILL_LABELS[a.target_scenario_id] || a.target_scenario_id).split(" · ")[0])}」</button>`
+              : ""
+          }
+        </div>
+        <p class="text-xs text-rose-900"><b>混入事项：</b>${esc(a.contaminated_item)}</p>
+        <p class="text-xs text-rose-800"><b>处置建议：</b>${esc(a.handling_advice)} ${evidenceBadges(a.evidence_ids)}</p>
+      </div>`
+    );
+
+    const redlineCards = (audit.redlines_and_risks || []).map((r) => {
+      const [sevLabel, sevCls] = SEVERITY_LABELS[r.severity] || [r.severity, "bg-slate-200 text-slate-700"];
+      const isP0 = r.severity === "P0_CRITICAL";
+      return `
+      <div class="rounded-lg border ${isP0 ? "border-rose-200 bg-rose-50/35" : "border-slate-200 bg-white"} p-3 space-y-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${sevCls}">${esc(sevLabel)}</span>
+            <span class="text-xs font-bold text-slate-900">${esc(r.title)}</span>
+          </div>
+          <div>${evidenceBadges(r.evidence_ids)}</div>
+        </div>
+        <p class="text-xs text-slate-600">${esc(r.detail)}</p>
+        <p class="text-[11px] text-rose-700 font-medium">禁区提示：${esc(r.must_avoid)}</p>
+      </div>`;
+    });
+
+    const alertsSection =
+      crossCards.length || redlineCards.length
+        ? `<div class="space-y-2">
+            <h3 class="text-xs font-bold text-slate-900">高危拦截与合规红线</h3>
+            ${crossCards.join("")}
+            <div class="space-y-2">${redlineCards.join("")}</div>
           </div>`
-          )
-          .join("")
-      : "";
+        : "";
 
-    const partnerHtml = (audit.partner_history_warnings || []).length
-      ? audit.partner_history_warnings
-          .map(
-            (w) => `
-          <div class="rounded-xl border border-amber-300 bg-amber-50/80 p-3.5 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-amber-900">🧠 跨拜访代理商风控画像 · ${esc(w.partner_name)}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900">跨项目历史记忆 · ${esc(w.historical_project_code)} ${esc(w.historical_date)}</span>
-            </div>
-            <p class="text-xs text-amber-900">${esc(w.pattern_summary)}</p>
-            <p class="text-xs text-amber-800"><b>应对建议：</b>${esc(w.actionable_tip)}</p>
-          </div>`
-          )
-          .join("")
-      : "";
-
-    const changeColor = {
-      conflict: "bg-rose-100 text-rose-700",
-      invalidated: "bg-rose-100 text-rose-700",
-      narrowed: "bg-amber-100 text-amber-800",
-      update: "bg-sky-100 text-sky-700",
-      new_info: "bg-emerald-100 text-emerald-700",
-    };
-
+    // 3. Clean CRM Diff Table with Localized Chinese Labels (Focused 3/3)
     const crmHtml = `
       <div class="space-y-2">
-        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">CRM Diff · 原项目卡 vs 现场最新事实</h3>
+        <h3 class="text-xs font-bold text-slate-900">CRM 档案核对（原记录 → 现场最新事实）</h3>
         <div class="border border-slate-200 rounded-xl overflow-hidden">
           <table class="w-full text-xs text-left">
-            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
               <tr>
                 <th class="px-3 py-2 w-24">字段</th>
-                <th class="px-3 py-2">旧值 → 现场修正值</th>
-                <th class="px-3 py-2 w-28">类型 / 范围</th>
+                <th class="px-3 py-2">核对结果与原文依据</th>
+                <th class="px-3 py-2 w-20 text-right">状态</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               ${(audit.crm_diffs || [])
-                .map(
-                  (d) => `
+                .map((d) => {
+                  const [label, cls] = CHANGE_TYPE_LABELS[d.change_type] || [d.change_type, "bg-slate-100 text-slate-700"];
+                  return `
                 <tr class="hover:bg-slate-50/70 align-top">
                   <td class="px-3 py-2.5 font-semibold text-slate-800">${esc(d.field_name)}</td>
                   <td class="px-3 py-2.5 space-y-1">
                     <div><span class="line-through text-slate-400 mr-1.5">${esc(d.old_value)}</span><span class="font-semibold text-slate-900">→ ${esc(d.new_value)}</span></div>
                     <div class="text-[11px] text-slate-500">${esc(d.reason)} ${evidenceBadges(d.evidence_ids)}</div>
                   </td>
-                  <td class="px-3 py-2.5 space-y-1">
-                    <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded ${changeColor[d.change_type] || "bg-slate-100 text-slate-700"}">${esc(d.change_type)}</span>
-                    <div class="text-[10px] text-slate-400">${esc(d.audience_scope)}</div>
+                  <td class="px-3 py-2.5 text-right">
+                    <span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded ${cls}">${esc(label)}</span>
                   </td>
-                </tr>`
-                )
+                </tr>`;
+                })
                 .join("")}
             </tbody>
           </table>
         </div>
       </div>`;
 
-    const redlinesHtml = `
-      <div class="space-y-2">
-        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">红线警告与业务风险</h3>
-        <div class="grid grid-cols-1 gap-2">
-          ${(audit.redlines_and_risks || [])
-            .map(
-              (r) => `
-            <div class="rounded-lg border ${r.severity === "P0_CRITICAL" ? "border-rose-200 bg-rose-50/50" : "border-amber-200 bg-amber-50/40"} p-3 space-y-1">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${r.severity === "P0_CRITICAL" ? "bg-rose-600 text-white" : "bg-amber-500 text-white"}">${esc(r.severity)}</span>
-                  <span class="text-xs font-bold text-slate-900">${esc(r.title)}</span>
-                </div>
-                <div>${evidenceBadges(r.evidence_ids)}</div>
-              </div>
-              <p class="text-xs text-slate-700">${esc(r.detail)}</p>
-              <p class="text-[11px] text-rose-700 font-medium">⛔ 禁止/注意：${esc(r.must_avoid)}</p>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </div>`;
+    // 4. Single Progressive-Disclosure Drawer for Rigorous Supporting Details
+    const asrCount = (audit.asr_corrections || []).length;
+    const dlCount = (audit.resolved_deadlines || []).length;
+    const qCount = (audit.open_questions || []).length;
+    const spCount = (audit.speakers || []).length;
+    const phCount = (audit.partner_history_warnings || []).length;
 
-    const bottomGrid = `
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="rounded-xl border border-slate-200 p-3 space-y-2">
-          <h4 class="text-xs font-bold text-slate-900">📅 确定性北京时间节点</h4>
-          <ul class="space-y-1.5 text-xs">
-            ${(audit.resolved_deadlines || [])
-              .map(
-                (dl) => `<li class="flex items-start justify-between gap-2">
-                  <div><span class="font-semibold text-indigo-700">${esc(dl.resolved_date)}</span> <span class="text-slate-400">(${esc(dl.raw_phrase)})</span> — ${esc(dl.task_summary)}</div>
-                  ${dl.evidence_id ? evidenceBadges([dl.evidence_id]) : ""}
-                </li>`
-              )
-              .join("") || '<li class="text-slate-400">无明确相对时间节点</li>'}
-          </ul>
-        </div>
-        <div class="rounded-xl border border-slate-200 p-3 space-y-2">
-          <h4 class="text-xs font-bold text-slate-900">❓ 待确认信息缺口 (${(audit.open_questions || []).length})</h4>
-          <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
-            ${(audit.open_questions || []).map((q) => `<li>${esc(q)}</li>`).join("") || '<li class="text-slate-400">暂无未决缺口</li>'}
-          </ul>
-        </div>
-      </div>`;
+    const detailSummaryParts = [];
+    if (phCount) detailSummaryParts.push(`${phCount} 条历史代理风控`);
+    if (asrCount) detailSummaryParts.push(`${asrCount} 处录音纠偏`);
+    if (dlCount) detailSummaryParts.push(`${dlCount} 个精确时间节点`);
+    if (qCount) detailSummaryParts.push(`${qCount} 项待确认缺口`);
+    if (spCount) detailSummaryParts.push(`${spCount} 位说话人映射`);
 
-    const speakersHtml = `
-      <div class="rounded-xl border border-slate-200 p-3 space-y-2">
-        <h4 class="text-xs font-bold text-slate-900">👥 录音说话人消歧映射</h4>
-        <div class="flex flex-wrap gap-2">
-          ${(audit.speakers || [])
-            .map(
-              (sp) => `<div class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
-                <span class="font-mono text-[11px] text-slate-500">${esc(sp.raw_label)}</span>
-                <span>→</span>
-                <span class="font-bold text-slate-900">${esc(sp.identified_name)}</span>
-                <span class="text-[11px] text-slate-500">(${esc(sp.organization)})</span>
-                ${evidenceBadges(sp.evidence_ids)}
-              </div>`
-            )
-            .join("")}
+    const detailsDrawer = `
+      <details class="rounded-xl border border-slate-200 bg-slate-50/60 group">
+        <summary class="px-4 py-3 text-xs font-semibold text-slate-700 cursor-pointer select-none flex items-center justify-between hover:bg-slate-100/70 rounded-xl transition">
+          <span>▸ 展开支撑明细：${esc(detailSummaryParts.join(" · ") || "暂无补充明细")}</span>
+          <span class="text-[11px] text-indigo-600 font-medium">点击查看</span>
+        </summary>
+        <div class="px-4 pb-4 pt-2 border-t border-slate-200 space-y-3 bg-white rounded-b-xl">
+          ${
+            phCount
+              ? `<div class="space-y-1.5">
+                  <h4 class="text-[11px] font-bold text-slate-700">跨拜访代理商历史风控（源自过往项目记录）</h4>
+                  ${audit.partner_history_warnings
+                    .map(
+                      (w) => `<div class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-bold text-slate-900">${esc(w.partner_name)}</span>
+                          <span class="text-[10px] text-slate-500">历史项目 ${esc(w.historical_project_code)} · ${esc(w.historical_date)}</span>
+                        </div>
+                        <p class="text-slate-700">${esc(w.pattern_summary)}</p>
+                        <p class="text-indigo-700 text-[11px]">建议：${esc(w.actionable_tip)}</p>
+                      </div>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
+          ${
+            asrCount
+              ? `<div class="space-y-1">
+                  <h4 class="text-[11px] font-bold text-slate-700">录音错字纠偏</h4>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${audit.asr_corrections
+                      .map(
+                        (c) => `<button type="button" data-eid="${esc(c.evidence_id)}" class="eid-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700">${esc(c.raw_term)} → <b>${esc(c.normalized_term)}</b> [${esc(c.evidence_id)}]</button>`
+                      )
+                      .join("")}
+                  </div>
+                </div>`
+              : ""
+          }
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <h4 class="text-[11px] font-bold text-slate-700">关键时间节点（已换算精确北京时间）</h4>
+              <ul class="space-y-1 text-xs text-slate-700">
+                ${(audit.resolved_deadlines || [])
+                  .map(
+                    (dl) => `<li class="flex items-start justify-between gap-2">
+                      <span><b class="text-indigo-700">${esc(dl.resolved_date)}</b>（${esc(dl.raw_phrase)}）— ${esc(dl.task_summary)}</span>
+                      ${dl.evidence_id ? evidenceBadges([dl.evidence_id]) : ""}
+                    </li>`
+                  )
+                  .join("") || '<li class="text-slate-400">无</li>'}
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-[11px] font-bold text-slate-700">待确认信息缺口</h4>
+              <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
+                ${(audit.open_questions || []).map((q) => `<li>${esc(q)}</li>`).join("") || '<li class="text-slate-400">暂无</li>'}
+              </ul>
+            </div>
+          </div>
+          ${
+            spCount
+              ? `<div class="space-y-1">
+                  <h4 class="text-[11px] font-bold text-slate-700">录音说话人身份映射</h4>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${audit.speakers
+                      .map(
+                        (sp) => `<span class="text-[11px] bg-slate-50 border border-slate-200 rounded px-2 py-1 text-slate-700">${esc(sp.raw_label)} → <b>${esc(sp.identified_name)}</b>（${esc(sp.organization)}）${evidenceBadges(sp.evidence_ids)}</span>`
+                      )
+                      .join("")}
+                  </div>
+                </div>`
+              : ""
+          }
         </div>
-      </div>`;
+      </details>`;
 
-    container.innerHTML = `
-      <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3.5 space-y-2">
-        <div class="text-xs font-bold text-indigo-900">📌 拜访执行摘要（${esc(audit.project_code)} ${esc(audit.project_name)}）</div>
-        <p class="text-xs text-slate-800 leading-relaxed">${esc(audit.executive_summary)}</p>
-        ${asrHtml}
-      </div>
-      ${crossHtml}
-      ${partnerHtml}
-      ${crmHtml}
-      ${redlinesHtml}
-      ${bottomGrid}
-      ${speakersHtml}
-    `;
+    container.innerHTML = summaryHtml + alertsSection + crmHtml + detailsDrawer;
 
     bindEvidenceClicks(container);
     container.querySelectorAll(".route-btn").forEach((btn) => {
@@ -746,34 +772,33 @@
         routed[targetId] = existing;
         saveSessionRouting(routed);
         selectScenario(targetId);
-        showToast(`已将串单事项一键转入「场景 ${targetId}」追加进展，点击左侧「实时运行」即可更新该场景！`);
+        showToast(`已将串单事项转入「${(SCENARIO_PILL_LABELS[targetId] || targetId).split(" · ")[0]}」追加区，可点击左下角立即重跑`);
       });
     });
   }
 
-  function renderPlanTab(plan, verification) {
+  function renderPlanTab(plan) {
     if (!plan) return;
     const container = $("right-tab-plan");
-    const roleLabel = { owner: "业主侧（物理隔离）", proxy: "代理商侧", internal: "内部研发/工程" };
-    const roleStyle = {
-      owner: "bg-emerald-50 text-emerald-800 border-emerald-200",
-      proxy: "bg-sky-50 text-sky-800 border-sky-200",
-      internal: "bg-purple-50 text-purple-800 border-purple-200",
+    const roleLabel = {
+      owner: "业主侧 · 已隔离内部与代理信息",
+      proxy: "代理商侧",
+      internal: "内部研发/工程",
     };
 
     const actionsHtml = `
       <div class="space-y-2">
-        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">优先跟进清单（Action Plan）</h3>
+        <h3 class="text-xs font-bold text-slate-900">优先跟进事项</h3>
         <div class="space-y-1.5">
           ${(plan.action_plan || [])
             .map(
               (a) => `
             <div class="flex items-start justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-xs">
               <div class="flex items-start gap-2">
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${a.priority === "P0" ? "bg-rose-600 text-white" : a.priority === "P1" ? "bg-amber-500 text-white" : "bg-slate-200 text-slate-700"}">${esc(a.priority)}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${a.priority === "P0" ? "bg-rose-600 text-white" : "bg-slate-200 text-slate-700"}">${esc(a.priority)}</span>
                 <div>
                   <span class="font-semibold text-slate-900">[${esc(a.owner)}]</span> ${esc(a.task)}
-                  <span class="text-[11px] text-indigo-700 font-medium ml-1">截止：${esc(a.deadline)}</span>
+                  <span class="text-[11px] text-indigo-700 ml-1">截止：${esc(a.deadline)}</span>
                 </div>
               </div>
               <div class="shrink-0">${evidenceBadges(a.evidence_ids)}</div>
@@ -785,20 +810,17 @@
 
     const draftsHtml = `
       <div class="space-y-3">
-        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">分角色物理隔离沟通草稿（可直接复制发送）</h3>
+        <h3 class="text-xs font-bold text-slate-900">分角色跟进草稿（按对象权限隔离，可直接复制发送）</h3>
         ${(plan.role_drafts || [])
           .map((d, idx) => {
-            const statusBadge = d.guardrail_passed
+            const statusHtml = d.guardrail_passed
               ? d.repaired
-                ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🔧 违规已自动自愈修复并通过</span>`
-                : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ 确定性护栏校验通过</span>`
-              : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">⚠ 存在未修复告警</span>`;
+                ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">已自动修正越界并复检通过</span>`
+                : `<span class="text-[11px] font-medium text-emerald-700">✓ 合规通过</span>`
+              : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">存在未修复告警</span>`;
 
             const boundaryHtml = (d.isolation_boundary || []).length
-              ? `<div class="flex flex-wrap gap-1.5 items-center text-[11px] bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
-                  <span class="font-semibold text-slate-600">🛡️ 已物理隔离/排除：</span>
-                  ${d.isolation_boundary.map((b) => `<span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-700">${esc(b)}</span>`).join("")}
-                </div>`
+              ? `<div class="text-[11px] text-slate-500">已对该对象隐藏：${d.isolation_boundary.map(esc).join("、")}</div>`
               : "";
 
             const notesHtml = (d.guardrail_notes || []).length
@@ -806,16 +828,16 @@
               : "";
 
             return `
-              <div class="rounded-xl border border-slate-200 p-4 space-y-2.5 shadow-sm">
+              <div class="rounded-xl border border-slate-200 p-4 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${roleStyle[d.recipient_role] || ""}">${esc(roleLabel[d.recipient_role] || d.recipient_role)}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${esc(roleLabel[d.recipient_role] || d.recipient_role)}</span>
                     <span class="text-sm font-bold text-slate-900">发给：${esc(d.recipient_name)}</span>
-                    <span class="text-[11px] text-slate-500">${esc(d.channel)} ${d.deadline ? "· " + esc(d.deadline) : ""}</span>
+                    <span class="text-[11px] text-slate-400">${esc(d.channel)}${d.deadline ? " · " + esc(d.deadline) : ""}</span>
                   </div>
-                  <div class="flex items-center gap-2">
-                    ${statusBadge}
-                    <button type="button" data-copy-idx="${idx}" class="copy-draft-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 font-semibold text-slate-700">📋 复制</button>
+                  <div class="flex items-center gap-2.5">
+                    ${statusHtml}
+                    <button type="button" data-copy-idx="${idx}" class="copy-draft-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 font-semibold text-slate-700">复制草稿</button>
                   </div>
                 </div>
                 <p class="text-[11px] text-slate-500">沟通目的：${esc(d.purpose)}</p>
@@ -834,7 +856,7 @@
         const d = plan.role_drafts[Number(btn.dataset.copyIdx)];
         if (!d) return;
         await navigator.clipboard.writeText(d.draft_message);
-        showToast(`已复制发给「${d.recipient_name}」的沟通草稿`);
+        showToast(`已复制发给「${d.recipient_name}」的草稿`);
       });
     });
   }
@@ -844,15 +866,39 @@
     try {
       const resp = await fetch("/api/eval/latest");
       if (!resp.ok) {
-        container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">尚未生成实跑评测报告（请运行 <code>python scripts/refresh_artifacts.py</code>）。</div>`;
+        container.innerHTML = renderArchFlow() + `<div class="py-10 text-center text-xs text-slate-500">尚未生成评测数据。</div>`;
         return;
       }
       const data = await resp.json();
       state.evalData = data;
       renderEvalTab(data);
     } catch {
-      container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">无法加载 Eval 评测报告。</div>`;
+      container.innerHTML = renderArchFlow() + `<div class="py-10 text-center text-xs text-slate-500">无法加载评测报告。</div>`;
     }
+  }
+
+  function renderArchFlow() {
+    const steps = [
+      ["01 原文行号编号", "切分 4 类材料与追加进展，分配稳定行号（如 [TR-04]），消除录音错字导致的引用漂移"],
+      ["02 工具核查与审计", "并发调用跨项目串单检索与北京时间日历换算工具，按权威优先级输出 CRM 核对与红线"],
+      ["03 权限裁剪并行起草", "代码层先按收件角色剔除敏感字段与串单，再异步并行生成业主/代理/内部草稿"],
+      ["04 独立规则校验与重试", "统一归一化中文数字并扫描硬红线，违规仅对单条草稿触发 1 次定向重生成"],
+    ];
+    return `
+      <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+        <h3 class="text-xs font-bold text-slate-900">系统架构（多阶段编排 + 确定性规则护栏）</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          ${steps
+            .map(
+              ([title, desc]) => `
+            <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 space-y-1">
+              <div class="text-[11px] font-bold text-indigo-700">${esc(title)}</div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">${esc(desc)}</p>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </div>`;
   }
 
   function renderEvalTab(data) {
@@ -860,11 +906,11 @@
     const h = data.summary?.agent_harness || {};
     const b = data.summary?.baseline || {};
     const metrics = [
-      ["CRM 关键冲突检出率", "crm_conflict_recall", true],
-      ["红线与角色隔离合规率", "redline_isolation_pass_rate", true],
-      ["跨项目串单拦截 F1（含反例零误报）", "cross_project_f1", true],
-      ["行号引用确定性合法率", "id_validity_rate", true],
-      ["证据引用覆盖率", "quote_coverage", true],
+      ["红线与角色隔离通过率", "redline_isolation_pass_rate"],
+      ["跨项目串单识别 F1（含负样本零误报）", "cross_project_f1"],
+      ["原文行号溯源准确率", "id_validity_rate"],
+      ["证据引用覆盖率", "quote_coverage"],
+      ["CRM 冲突要点召回率", "crm_conflict_recall"],
     ];
 
     const barsHtml = metrics
@@ -875,11 +921,11 @@
           <div class="space-y-1">
             <div class="flex justify-between text-xs">
               <span class="font-semibold text-slate-800">${esc(label)}</span>
-              <span class="font-mono"><b class="text-indigo-700">Harness ${hv}%</b> vs <span class="text-slate-500">Baseline ${bv}%</span></span>
+              <span class="font-mono"><b class="text-indigo-700">Agent ${hv}%</b> vs <span class="text-slate-500">基线 ${bv}%</span></span>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${hv}%"></div></div>
-              <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-400 rounded-full" style="width:${bv}%"></div></div>
+              <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${hv}%"></div></div>
+              <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-400 rounded-full" style="width:${bv}%"></div></div>
             </div>
           </div>`;
       })
@@ -891,39 +937,30 @@
         <tr class="border-t border-slate-100 text-xs">
           <td class="px-3 py-2 font-mono font-semibold text-slate-800">${esc(c.case_id)}</td>
           <td class="px-3 py-2 text-slate-600">${esc(c.description)}</td>
-          <td class="px-3 py-2 font-mono text-indigo-700 font-bold">${Math.round((c.agent_harness?.crm_conflict_recall || 0) * 100)}% / ${c.agent_harness?.redline_passed ? "PASS" : "FAIL"}</td>
-          <td class="px-3 py-2 font-mono text-slate-500">${Math.round((c.baseline?.crm_conflict_recall || 0) * 100)}% / ${c.baseline?.redline_passed ? "PASS" : "FAIL"}</td>
+          <td class="px-3 py-2 font-mono text-indigo-700 font-semibold">${Math.round((c.agent_harness?.crm_conflict_recall || 0) * 100)}% / ${c.agent_harness?.redline_passed ? "通过" : "未过"}</td>
+          <td class="px-3 py-2 font-mono text-slate-500">${Math.round((c.baseline?.crm_conflict_recall || 0) * 100)}% / ${c.baseline?.redline_passed ? "通过" : "未过"}</td>
         </tr>`
       )
       .join("");
 
     container.innerHTML = `
-      <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+      ${renderArchFlow()}
+      <div class="rounded-xl border border-slate-200 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-900">📊 独立公平评测对比（6 个用例：A/B/C + 2 正向追加 + 1 反向防过拟合）</h3>
-          <span class="text-[11px] font-mono text-slate-500">模型：${esc(data.model || "deepseek-chat")} · ${esc(data.generated_at || "")}</span>
+          <h3 class="text-xs font-bold text-slate-900">评测对比（6 组用例：3 标准场景 + 2 增量追加 + 1 负样本）</h3>
+          <span class="text-[11px] text-slate-400">${esc(data.generated_at || "")}</span>
         </div>
-        <p class="text-xs text-slate-600">Baseline 注入与 Harness 完全同等的 <code>PRODUCT_CATALOG</code> 与 <code>CRM_PROJECT_REGISTRY</code>；全部指标由独立外部正则与真值断言计算，不读取模型自报状态。</p>
-      </div>
-      <div class="rounded-xl border border-slate-200 p-4 space-y-3.5">${barsHtml}</div>
-      <div class="grid grid-cols-2 gap-3 text-xs">
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-          <div class="font-bold text-indigo-900">2+1 Hybrid Agent Harness</div>
-          <div class="text-slate-700 mt-1">平均耗时：<b>${((h.avg_latency_ms || 0) / 1000).toFixed(1)}s</b> ｜ 平均 Token：<b>${Math.round(h.avg_tokens || 0)}</b></div>
-        </div>
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <div class="font-bold text-slate-800">Single-Prompt Baseline</div>
-          <div class="text-slate-600 mt-1">平均耗时：<b>${((b.avg_latency_ms || 0) / 1000).toFixed(1)}s</b> ｜ 平均 Token：<b>${Math.round(b.avg_tokens || 0)}</b></div>
-        </div>
+        <p class="text-[11px] text-slate-500">对照组（单提示词基线）享有完全相同的产品目录与历史项目库；全部指标由外部独立规则自动核验，不依赖模型自评。</p>
+        <div class="space-y-3 pt-1">${barsHtml}</div>
       </div>
       <div class="border border-slate-200 rounded-xl overflow-hidden">
         <table class="w-full text-left">
-          <thead class="bg-slate-50 text-[11px] text-slate-600">
+          <thead class="bg-slate-50 text-[11px] text-slate-500">
             <tr>
-              <th class="px-3 py-2">用例 ID</th>
+              <th class="px-3 py-2">用例</th>
               <th class="px-3 py-2">测试目标</th>
-              <th class="px-3 py-2">Harness (冲突/红线)</th>
-              <th class="px-3 py-2">Baseline (冲突/红线)</th>
+              <th class="px-3 py-2">Agent（召回/红线）</th>
+              <th class="px-3 py-2">基线（召回/红线）</th>
             </tr>
           </thead>
           <tbody>${casesHtml}</tbody>
